@@ -16,15 +16,15 @@ export type Film = {
 
 export const films: Film[] = [
   {
-    slug: "yumma",
-    title: "Yumma",
+    slug: "yamma",
+    title: "Yamma",
     year: "2025",
     roles: ["Director", "Cinematographer", "Editor"],
     trailerId: "27VRadrXaJ4",
-    poster: withBasePath("/films/yumma/poster.jpg"),
+    poster: withBasePath("/films/yamma/poster.jpg"),
     posterWidth: 1600,
     posterHeight: 2371,
-    stills: Array.from({ length: 7 }, (_, i) => withBasePath(`/films/yumma/still-${i + 1}.jpg`)),
+    stills: Array.from({ length: 7 }, (_, i) => withBasePath(`/films/yamma/still-${i + 1}.jpg`)),
     description: "Migrant mothers in Lebanon, told without abstraction. Lived inside the Kafala system, racialized labor, and legal precarity — and the children growing up in its margin.",
   },
   {

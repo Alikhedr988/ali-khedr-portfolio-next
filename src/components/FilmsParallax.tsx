@@ -8,9 +8,9 @@ import { withBasePath } from "@/lib/basePath";
 // Slower speed = feels further away; faster = closer to viewer
 const layers: ParallaxLayer[] = [
   {
-    src: withBasePath("/films/yumma/still-6.jpg"),
-    alt: "Yumma — film still",
-    href: "/films/yumma",
+    src: withBasePath("/films/yamma/still-6.jpg"),
+    alt: "Yamma — film still",
+    href: "/films/yamma",
     speed: 0.25,
     label: films[0].title,
     sublabel: films[0].roles.join(" · "),
