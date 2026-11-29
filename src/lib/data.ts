@@ -44,10 +44,6 @@ export const showreelId = "oUT55Mi2pZY";
 
 export const videoSections = [
   {
-    category: "Aerial Showreel",
-    ids: ["uhGqHkKA6O8"],
-  },
-  {
     category: "Documentary",
     ids: ["S8tkry0C3x4"],
   },
