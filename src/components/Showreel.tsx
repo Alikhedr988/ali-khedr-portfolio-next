@@ -7,22 +7,22 @@ const SHOWREEL_ID = "oUT55Mi2pZY";
 export default function Showreel() {
   return (
     <section className="relative h-screen w-full overflow-hidden border-t border-cream/5">
-      {/* Autoplaying background video — pointer-events-none so it doesn't block UI */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* Autoplaying muted background video — clickable so visitors can unmute and go fullscreen */}
+      <div className="absolute inset-0">
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${SHOWREEL_ID}?autoplay=1&mute=1&loop=1&playlist=${SHOWREEL_ID}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1`}
+          src={`https://www.youtube-nocookie.com/embed/${SHOWREEL_ID}?autoplay=1&mute=1&loop=1&playlist=${SHOWREEL_ID}&showinfo=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`}
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           style={{
             width: "max(100vw, calc(100vh * 16 / 9))",
             height: "max(100vh, calc(100vw * 9 / 16))",
           }}
-          allow="autoplay; fullscreen; picture-in-picture"
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           allowFullScreen
         />
       </div>
 
       {/* Dark overlay so text stays readable */}
-      <div className="absolute inset-0 bg-black/50" />
+      <div className="pointer-events-none absolute inset-0 bg-black/50" />
 
       {/* Gradient fade into the next section */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />

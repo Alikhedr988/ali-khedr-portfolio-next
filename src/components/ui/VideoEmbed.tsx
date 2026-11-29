@@ -22,6 +22,8 @@ export function VideoEmbed({
     "autoplay=1",
     "rel=0",
     "modestbranding=1",
+    "playsinline=1",
+    "iv_load_policy=3",
     muted ? "mute=1" : null,
     showControls ? null : "controls=0",
   ].filter(Boolean).join("&");
@@ -38,7 +40,7 @@ export function VideoEmbed({
             transition={{ duration: 0.4 }}
             src={src}
             className="absolute inset-0 h-full w-full"
-            allow="autoplay; fullscreen; picture-in-picture"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
             allowFullScreen
           />
         ) : (
