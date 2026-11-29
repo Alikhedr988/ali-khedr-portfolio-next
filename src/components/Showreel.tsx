@@ -1,48 +1,92 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { withBasePath } from "@/lib/basePath";
 
-const SHOWREEL_ID = "oUT55Mi2pZY";
-const EMBED = `https://www.youtube-nocookie.com/embed/${SHOWREEL_ID}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`;
-const BACKGROUND_SRC = `${EMBED}&autoplay=1&mute=1&loop=1&playlist=${SHOWREEL_ID}&controls=0`;
-const PLAYER_SRC = `${EMBED}&autoplay=1`;
-const ALLOW = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+const VIDEO_SRC = withBasePath("/videos/showreel.mp4");
+const POSTER_SRC = withBasePath("/videos/showreel-poster.jpg");
+
+// iPhone Safari has no video.requestFullscreen()
+type IOSVideo = HTMLVideoElement & {
+  webkitEnterFullscreen?: () => void;
+  webkitDisplayingFullscreen?: boolean;
+};
 
 export default function Showreel() {
-  // false: muted looping background. true: full player with sound and controls.
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  // The file is large, so it is only requested once the section is close to the screen
+  const [load, setLoad] = useState(false);
+  // false: muted looping background. true: sound and controls.
   const [watching, setWatching] = useState(false);
 
-  return (
-    <section className="relative h-screen w-full overflow-hidden border-t border-cream/5">
-      {watching ? (
-        // Fitted to the section so YouTube's controls and fullscreen button stay on screen
-        <iframe
-          key="player"
-          src={PLAYER_SRC}
-          title="Showreel"
-          className="absolute inset-x-0 bottom-0 top-16 h-[calc(100%-4rem)] w-full"
-          allow={ALLOW}
-          allowFullScreen
-        />
-      ) : (
-        <>
-          {/* Muted looping background video, cropped to cover the section */}
-          <div className="pointer-events-none absolute inset-0">
-            <iframe
-              key="background"
-              src={BACKGROUND_SRC}
-              title="Showreel preview"
-              tabIndex={-1}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-              style={{
-                width: "max(100vw, calc(100vh * 16 / 9))",
-                height: "max(100vh, calc(100vw * 9 / 16))",
-              }}
-              allow={ALLOW}
-            />
-          </div>
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
+  // Once a viewer scrolls away, go back to the silent background loop
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!watching || !section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      const video = videoRef.current as IOSVideo | null;
+      if (!video || entry.isIntersecting) return;
+      if (document.fullscreenElement || video.webkitDisplayingFullscreen) return;
+      video.muted = true;
+      video.play().catch(() => {});
+      setWatching(false);
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [watching]);
+
+  const watch = () => {
+    const video = videoRef.current as IOSVideo | null;
+    if (!video) return;
+    setLoad(true);
+    // Everything here must run inside the click, or the browser refuses sound and fullscreen
+    if (!video.getAttribute("src")) video.src = VIDEO_SRC;
+    video.muted = false;
+    video.controls = true;
+    video.play().catch(() => {});
+    if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+    else video.webkitEnterFullscreen?.();
+    setWatching(true);
+  };
+
+  return (
+    <section ref={sectionRef} className="relative h-screen w-full overflow-hidden border-t border-cream/5">
+      {/* While watching, the frame sits below the navbar and is shown uncropped */}
+      <div className={watching ? "absolute inset-x-0 bottom-0 top-16 bg-black" : "absolute inset-0"}>
+        <video
+          ref={videoRef}
+          src={load ? VIDEO_SRC : undefined}
+          poster={POSTER_SRC}
+          preload="none"
+          autoPlay
+          muted={!watching}
+          loop
+          playsInline
+          controls={watching}
+          className={`h-full w-full ${watching ? "object-contain" : "object-cover"}`}
+        />
+      </div>
+
+      {!watching && (
+        <>
           {/* Dark overlay so text stays readable */}
           <div className="absolute inset-0 bg-black/50" />
 
@@ -82,7 +126,7 @@ export default function Showreel() {
           {/* Click anywhere on the section to take over playback */}
           <button
             type="button"
-            onClick={() => setWatching(true)}
+            onClick={watch}
             className="absolute inset-0 w-full"
             aria-label="Watch the showreel with sound"
           />
