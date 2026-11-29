@@ -25,8 +25,8 @@ const layers: ParallaxLayer[] = [
   },
   {
     src: ytThumb(films[2].trailerId),
-    alt: "BBC Documentary — still",
-    href: "/films/bbc-documentary",
+    alt: "6:08, Beirut Time — still",
+    href: "/films/608-beirut-time",
     speed: 0.60,
     label: films[2].title,
     sublabel: films[2].roles.join(" · "),
