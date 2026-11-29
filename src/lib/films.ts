@@ -61,7 +61,7 @@ export const films: Film[] = [
     posterWidth: 1280,
     posterHeight: 720,
     stills: [],
-    description: "A live performance by the Beirut-based artist Khansa, documented as a short film. Body, voice, and music as testimony — for queer presence, where language fails.",
+    description: "A live dance and music performance by the Beirut-based artist Khansa, filmed as a short piece. Body, voice, and movement as testimony — for queer presence, where language fails.",
   },
 ];
 
