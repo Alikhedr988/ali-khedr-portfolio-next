@@ -25,8 +25,9 @@ export default function Showreel() {
     const section = sectionRef.current;
     if (!section) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
+      (entries) => {
+        // One callback can carry several queued entries, so check all of them
+        if (entries.some((entry) => entry.isIntersecting)) {
           setLoad(true);
           observer.disconnect();
         }
@@ -41,9 +42,10 @@ export default function Showreel() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!watching || !section) return;
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
       const video = videoRef.current as IOSVideo | null;
-      if (!video || entry.isIntersecting) return;
+      // The last entry is the current position
+      if (!video || entries[entries.length - 1].isIntersecting) return;
       if (document.fullscreenElement || video.webkitDisplayingFullscreen) return;
       video.muted = true;
       video.play().catch(() => {});
