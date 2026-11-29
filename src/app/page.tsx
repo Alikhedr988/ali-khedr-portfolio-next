@@ -1,5 +1,4 @@
 import PageReveal from "@/components/PageReveal";
-import CustomCursor from "@/components/CustomCursor";
 import GrainOverlay from "@/components/GrainOverlay";
 import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
@@ -17,7 +16,6 @@ export default function Home() {
   return (
     <>
       <PageReveal />
-      <CustomCursor />
       <GrainOverlay />
       <ScrollProgress />
       <Navbar />
