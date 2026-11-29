@@ -5,6 +5,8 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Films from "@/components/Films";
 import Showreel from "@/components/Showreel";
+import Videos from "@/components/Videos";
+import JazzKabeez from "@/components/JazzKabeez";
 import About from "@/components/About";
 import Work from "@/components/Work";
 import Skills from "@/components/Skills";
@@ -23,6 +25,8 @@ export default function Home() {
         <Hero />
         <Films />
         <Showreel />
+        <Videos />
+        <JazzKabeez />
         <About />
         <Work />
         <Skills />

@@ -42,20 +42,64 @@ export const socials = [
 
 export const showreelId = "oUT55Mi2pZY";
 
+// Titles are the YouTube titles. Thumbnails live in public/images/videos/<id>.jpg
 export const videoSections = [
   {
     category: "Documentary",
-    ids: ["S8tkry0C3x4"],
+    videos: [{ id: "S8tkry0C3x4", title: "Syrian eyes team 4th year of volunteering" }],
   },
   {
     category: "Humanitarian",
-    ids: ["J26wXZ5rNNQ", "9TP7o073QPE"],
+    videos: [
+      { id: "J26wXZ5rNNQ", title: "About Mosaik Education" },
+      { id: "9TP7o073QPE", title: "RELIEF project - ICU" },
+    ],
   },
   {
     category: "Arts & Culture",
-    ids: ["BySavSOpWak", "_KNvVrFN_JI", "StSqx3hl7TU"],
+    videos: [
+      { id: "BySavSOpWak", title: "Khansa Live Beirut" },
+      { id: "_KNvVrFN_JI", title: "okno" },
+      { id: "StSqx3hl7TU", title: "Sequence 05" },
+    ],
   },
 ] as const;
+
+// ─── Jazz Kabeez ──────────────────────────────────────────────────────────────
+
+export const jazzKabeez = {
+  arabicName: "جاز كبيز",
+  intro:
+    "HIJAZZ HARB — a fusion of Jazz and Sufi music that projects the burdens of war in brilliant pieces of music and solos.",
+  story: [
+    "HIJAZZ HARB brought together a group of versatile musicians, all carrying a message for peace through their music. The tracks fuse the improvisational language of Jazz with the spiritual cadence of Sufi tradition — projecting the burdens of war into brilliant solos and ensemble passages.",
+    "The album was performed live and recorded in Beirut, Lebanon — a city that has held many of the contradictions the music speaks to.",
+  ],
+  details: [
+    { label: "Project", value: "HIJAZZ HARB" },
+    { label: "Genre", value: "Jazz × Sufi fusion" },
+    { label: "Recorded", value: "Beirut, Lebanon · 8 November 2015" },
+  ],
+  albumUrl:
+    "https://www.youtube.com/watch?v=upt3_VQ91Qw&list=PLq92M5mNdSTf2pKpKRWOEZllJS1c3INS9",
+  // The last poster is landscape and spans two grid columns
+  posters: [
+    { name: "John Coltrane", image: withBasePath("/images/jazz-kabeez/john-coltrane.jpg"), width: 1080, height: 1080 },
+    { name: "Miles Davis", image: withBasePath("/images/jazz-kabeez/miles-davis.jpg"), width: 1080, height: 1080 },
+    { name: "Nina Simone", image: withBasePath("/images/jazz-kabeez/nina-simone.jpg"), width: 1080, height: 1080 },
+    { name: "Ellis Marsalis", image: withBasePath("/images/jazz-kabeez/ellis-marsalis.jpg"), width: 1080, height: 1080 },
+    { name: "Chick Corea", image: withBasePath("/images/jazz-kabeez/chick-corea.jpg"), width: 1100, height: 619 },
+  ],
+  videos: [
+    { id: "nw3i_e5r_CU", title: "Bedouin BURGER Beirut 2023" },
+    { id: "4yh5cZsZMTw", title: "My music is the spiritual expression of what i am - John Coltrane" },
+    { id: "kDHkMvAN2IM", title: "JazzKabeez - جاز كبيس Teaser" },
+    { id: "MBBvqeCfydY", title: "IWAH / Experimental Draft" },
+    { id: "p0HamVKY0eU", title: "Maria Hassan - Laha Tayf / ماريا حسن - لاح طيف" },
+    { id: "kbSTswR6IkE", title: "I can't give you anything but love - Christopher Ibrahim" },
+    { id: "bjLMMzRjxY0", title: "Primetime Jazz Trio feat. Chloé Cassandre - Couleur Café" },
+  ],
+} as const;
 
 // ─── Featured projects ────────────────────────────────────────────────────────
 
