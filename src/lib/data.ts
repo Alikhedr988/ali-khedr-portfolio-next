@@ -75,6 +75,12 @@ export const videoSections = [
     ],
   },
   {
+    category: "Videographer — Live TV",
+    videos: [
+      { id: "ff0QEAFYYqI", title: "Crónicas desde Beirut - Africa de Robert, corresponsal TV" },
+    ],
+  },
+  {
     category: "More work",
     videos: [
       { id: "S8tkry0C3x4", title: "Syrian eyes team 4th year of volunteering" },
