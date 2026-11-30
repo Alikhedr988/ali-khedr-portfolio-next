@@ -6,9 +6,12 @@ import { motion } from "framer-motion";
 import { videoSections } from "@/lib/data";
 import { withBasePath } from "@/lib/basePath";
 import { TiltCard } from "@/components/ui/TiltCard";
-import { Lightbox, type LightboxVideo } from "@/components/ui/Lightbox";
+import { PlayIcon } from "@/components/ui/PlayIcon";
+import { VideoLightbox } from "@/components/VideoLightbox";
 
-function VideoCard({ video, onOpen }: { video: LightboxVideo; onOpen: (video: LightboxVideo) => void }) {
+type Video = { id: string; title: string };
+
+function VideoCard({ video, onOpen }: { video: Video; onOpen: (video: Video) => void }) {
   return (
     <button
       type="button"
@@ -26,11 +29,7 @@ function VideoCard({ video, onOpen }: { video: LightboxVideo; onOpen: (video: Li
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
           <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_40px_rgba(12,10,8,0.5)]" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-cream/30 bg-black/40 backdrop-blur-sm transition-colors duration-300 group-hover:border-ochre">
-              <div className="ml-1 border-y-[7px] border-l-[11px] border-y-transparent border-l-cream transition-colors duration-300 group-hover:border-l-ochre" />
-            </div>
-          </div>
+          <PlayIcon />
         </div>
         <p
           dir="auto"
@@ -44,7 +43,7 @@ function VideoCard({ video, onOpen }: { video: LightboxVideo; onOpen: (video: Li
 }
 
 export default function Videos() {
-  const [active, setActive] = useState<LightboxVideo | null>(null);
+  const [active, setActive] = useState<Video | null>(null);
   const close = useCallback(() => setActive(null), []);
 
   return (
@@ -82,7 +81,12 @@ export default function Videos() {
         </div>
       </div>
 
-      <Lightbox video={active} onClose={close} />
+      <VideoLightbox
+        videoId={active?.id ?? null}
+        title={active?.title}
+        open={active !== null}
+        onClose={close}
+      />
     </section>
   );
 }

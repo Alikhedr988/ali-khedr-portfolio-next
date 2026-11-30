@@ -1,9 +1,12 @@
 "use client";
 
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { jazzKabeez } from "@/lib/data";
-import { VideoLinkCard } from "@/components/ui/VideoLinkCard";
+import { withBasePath } from "@/lib/basePath";
+import { PlayIcon } from "@/components/ui/PlayIcon";
+import { VideoLightbox } from "@/components/VideoLightbox";
 
 const reveal = {
   initial: { opacity: 0, y: 32 },
@@ -13,6 +16,9 @@ const reveal = {
 };
 
 export default function JazzKabeez() {
+  const [active, setActive] = useState<{ id: string; title: string } | null>(null);
+  const close = useCallback(() => setActive(null), []);
+
   return (
     <section
       id="jazz-kabeez"
@@ -93,7 +99,30 @@ export default function JazzKabeez() {
           </h3>
           <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {jazzKabeez.videos.map((video) => (
-              <VideoLinkCard key={video.id} id={video.id} title={video.title} />
+              <button
+                key={video.id}
+                type="button"
+                onClick={() => setActive(video)}
+                className="group block text-left"
+                aria-label={`Play ${video.title}`}
+              >
+                <div className="relative aspect-video overflow-hidden border border-cream/5 bg-ink-2 transition-colors duration-500 group-hover:border-ochre/25">
+                  <Image
+                    src={withBasePath(`/images/videos/${video.id}.jpg`)}
+                    alt=""
+                    fill
+                    className="object-cover opacity-70 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
+                    sizes="(max-width: 640px) 100vw, 25vw"
+                  />
+                  <PlayIcon />
+                </div>
+                <p
+                  dir="auto"
+                  className="mt-3 text-left font-display font-light leading-snug text-cream-2 transition-colors duration-300 group-hover:text-ochre"
+                >
+                  {video.title}
+                </p>
+              </button>
             ))}
           </div>
           <a
@@ -106,6 +135,13 @@ export default function JazzKabeez() {
           </a>
         </motion.div>
       </div>
+
+      <VideoLightbox
+        videoId={active?.id ?? null}
+        title={active?.title}
+        open={active !== null}
+        onClose={close}
+      />
     </section>
   );
 }
