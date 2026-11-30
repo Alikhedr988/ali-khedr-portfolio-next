@@ -9,6 +9,7 @@ import Videos from "@/components/Videos";
 import JazzKabeez from "@/components/JazzKabeez";
 import About from "@/components/About";
 import Work from "@/components/Work";
+import Instagram from "@/components/Instagram";
 import Skills from "@/components/Skills";
 import Journalism from "@/components/Journalism";
 import Contact from "@/components/Contact";
@@ -28,8 +29,9 @@ export default function Home() {
         <Videos />
         <JazzKabeez />
         <About />
-        <Work />
         <Skills />
+        <Work />
+        <Instagram />
         <Journalism />
         <Contact />
       </main>

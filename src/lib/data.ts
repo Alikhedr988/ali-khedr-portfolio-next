@@ -15,6 +15,8 @@ export const bio = {
 
 // ─── Social links ─────────────────────────────────────────────────────────────
 
+export const instagramHandle = "ali_alsheikh_k";
+
 export const socials = [
   {
     label: "Email",
@@ -23,8 +25,8 @@ export const socials = [
   },
   {
     label: "Instagram",
-    display: "@ali_shaikh_",
-    href: "https://instagram.com/ali_shaikh_",
+    display: `@${instagramHandle}`,
+    href: `https://www.instagram.com/${instagramHandle}/`,
   },
   {
     label: "Facebook",

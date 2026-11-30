@@ -57,6 +57,18 @@ body {
   video[controls], video:fullscreen { cursor: auto !important; }
 }
 
+/* embed.js sets its own frame and sizes inline; fit the dark section instead.
+   The inside of the embed comes from Instagram and can't be styled from here. */
+.instagram-container .instagram-media {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
 @layer utilities {
   .text-balance { text-wrap: balance; }
 }
