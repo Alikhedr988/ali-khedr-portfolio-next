@@ -66,8 +66,16 @@ export default function FilmPageClient({ film }: { film: Film }) {
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.2, duration: 0.9, ease: [0.16, 1, 0.3, 1] as const }}
-          className="absolute bottom-16 left-6 md:left-12"
+          className="absolute bottom-16 left-6 right-6 md:left-12 md:right-32"
         >
+          {film.awards?.map((award) => (
+            <p
+              key={award}
+              className="mb-5 inline-block border border-ochre bg-ink/70 px-4 py-3 font-mono text-[11px] tracking-[0.2em] text-ochre backdrop-blur-sm md:text-xs"
+            >
+              ★ {award.toUpperCase()}
+            </p>
+          ))}
           <h1
             className="font-display font-light italic leading-none text-cream"
             style={{ fontSize: "clamp(3.5rem, 10vw, 9rem)" }}
@@ -84,6 +92,25 @@ export default function FilmPageClient({ film }: { film: Film }) {
               {film.year}
             </span>
           </div>
+          {film.externalLinks && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {film.externalLinks.map((link, i) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`border px-5 py-4 font-mono text-[11px] tracking-[0.22em] transition-colors duration-300 ${
+                    i === 0
+                      ? "border-ochre bg-ochre text-ink hover:bg-transparent hover:text-ochre"
+                      : "border-ochre/60 bg-ink/60 text-cream hover:border-ochre hover:text-ochre"
+                  }`}
+                >
+                  {link.label.toUpperCase()} ↗
+                </a>
+              ))}
+            </div>
+          )}
         </motion.div>
 
         {/* Scroll cue */}
@@ -91,7 +118,7 @@ export default function FilmPageClient({ film }: { film: Film }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-16 right-6 flex flex-col items-center gap-3 md:right-12"
+          className={`absolute bottom-16 right-6 flex-col items-center gap-3 md:right-12 ${film.externalLinks ? "hidden md:flex" : "flex"}`}
           aria-hidden
         >
           <motion.div
@@ -214,6 +241,27 @@ export default function FilmPageClient({ film }: { film: Film }) {
               </motion.div>
             ))}
           </div>
+
+          {film.credits && (
+            <div className="mt-16 border-t border-cream/5 pt-12">
+              <p className="mb-3 font-mono text-[11px] tracking-[0.28em] text-muted">
+                THE TEAM
+              </p>
+              <p className="mb-10 max-w-2xl font-display font-light leading-relaxed text-cream-2">
+                A collaborative project by the Outriders team. Credits as listed on the multimedia story:
+              </p>
+              <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+                {film.credits.map((credit) => (
+                  <div key={credit.label}>
+                    <dt className="mb-1 font-mono text-[10px] tracking-widest text-muted">
+                      {credit.label.toUpperCase()}
+                    </dt>
+                    <dd className="font-display font-light text-cream">{credit.names}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
         </div>
       </section>
 
