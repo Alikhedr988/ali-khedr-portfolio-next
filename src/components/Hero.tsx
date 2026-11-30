@@ -131,15 +131,6 @@ export default function Hero() {
               </motion.h1>
             </div>
 
-            <motion.p
-              variants={line}
-              className="mt-8 max-w-md font-display font-light leading-relaxed text-cream-2 md:mt-10 md:text-lg"
-            >
-              An independent Syrian storyteller
-              <br className="hidden md:block" />
-              based in Beirut.
-            </motion.p>
-
             <motion.div
               variants={line}
               className="mt-10 flex items-center gap-8 md:mt-12"

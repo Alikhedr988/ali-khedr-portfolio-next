@@ -36,7 +36,7 @@ export default function About() {
         className="pointer-events-none absolute right-[-2%] top-[5%] select-none font-display font-semibold leading-none text-cream/[0.02]"
         aria-hidden
       >
-        01
+        00
       </motion.div>
 
       <div className="relative mx-auto max-w-7xl">
@@ -48,7 +48,7 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          [ 01 ] ABOUT
+          [ 00 ] ABOUT
         </motion.p>
 
         <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-20 lg:gap-28">

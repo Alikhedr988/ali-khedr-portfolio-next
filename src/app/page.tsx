@@ -24,11 +24,11 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <About />
+        <Showreel />
         <Films />
         <Videos />
-        <Showreel />
         <JazzKabeez />
-        <About />
         <Skills />
         <Work />
         <Instagram />

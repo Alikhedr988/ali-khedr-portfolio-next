@@ -134,7 +134,7 @@ export default function Films() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          [ 00 ] FILMS
+          [ 01 ] FILMS
         </motion.p>
 
         {films.filter((film) => film.featured).map((film) => (
