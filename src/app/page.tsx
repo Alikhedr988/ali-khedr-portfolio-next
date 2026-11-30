@@ -25,8 +25,8 @@ export default function Home() {
       <main>
         <Hero />
         <Films />
-        <Showreel />
         <Videos />
+        <Showreel />
         <JazzKabeez />
         <About />
         <Skills />

@@ -1,44 +1,16 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useMotionValue, useSpring, useMotionTemplate } from "framer-motion";
+import { motion } from "framer-motion";
 import { films, ytThumb, type Film } from "@/lib/films";
 import { GradientBackground } from "@/components/ui/paper-design-shader-background";
+import { TiltCard } from "@/components/ui/TiltCard";
 
 // ── Film poster card ──────────────────────────────────────────────────────────
 
 function FilmCard({ film, index }: { film: Film; index: number }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const poster  = film.poster ?? ytThumb(film.trailerId);
-
-  // 3-D tilt
-  const rawRotX = useMotionValue(0);
-  const rawRotY = useMotionValue(0);
-  const rotX = useSpring(rawRotX, { stiffness: 130, damping: 26 });
-  const rotY = useSpring(rawRotY, { stiffness: 130, damping: 26 });
-
-  // Cursor glow
-  const glowX = useMotionValue(50);
-  const glowY = useMotionValue(50);
-  const glowBg = useMotionTemplate`radial-gradient(circle at ${glowX}% ${glowY}%, rgb(201 149 69 / 0.12), transparent 65%)`;
-
-  const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const c = cardRef.current;
-    if (!c) return;
-    const r  = c.getBoundingClientRect();
-    const nx = (e.clientX - r.left) / r.width;
-    const ny = (e.clientY - r.top)  / r.height;
-    rawRotX.set((0.5 - ny) * 13);
-    rawRotY.set((nx - 0.5) * 13);
-    glowX.set(nx * 100);
-    glowY.set(ny * 100);
-  };
-  const onMouseLeave = () => {
-    rawRotX.set(0); rawRotY.set(0);
-    glowX.set(50);  glowY.set(50);
-  };
+  const poster = film.poster ?? ytThumb(film.trailerId);
 
   return (
     <motion.div
@@ -48,24 +20,7 @@ function FilmCard({ film, index }: { film: Film; index: number }) {
       transition={{ delay: index * 0.11, duration: 0.9, ease: [0.16, 1, 0.3, 1] as const }}
     >
       <Link href={`/films/${film.slug}`}>
-        {/* Outer: 3-D tilt — NO overflow-hidden so the tilt shows properly */}
-        <motion.div
-          ref={cardRef}
-          onMouseMove={onMouseMove}
-          onMouseLeave={onMouseLeave}
-          style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 1100 }}
-          className="group relative border border-cream/5 bg-ink-2 transition-colors duration-500 hover:border-ochre/25"
-        >
-          {/* Cursor-tracked glow */}
-          <motion.div
-            className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            style={{ background: glowBg }}
-            aria-hidden
-          />
-
-          {/* Top edge accent line */}
-          <div className="absolute inset-x-0 top-0 z-20 h-px w-0 bg-ochre transition-all duration-500 group-hover:w-full" />
-
+        <TiltCard>
           {/* ── POSTER — fills full card width, 2:3 aspect, no padding ── */}
           <div className="relative overflow-hidden bg-ink" style={{ aspectRatio: "2 / 3" }}>
             <Image
@@ -99,7 +54,7 @@ function FilmCard({ film, index }: { film: Film; index: number }) {
               {film.year}
             </span>
           </div>
-        </motion.div>
+        </TiltCard>
       </Link>
     </motion.div>
   );

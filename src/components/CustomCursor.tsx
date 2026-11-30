@@ -24,11 +24,17 @@ export default function CustomCursor() {
       setVisible(true);
     };
     const onLeave = () => setVisible(false);
+    // Mouse moves inside an iframe never reach this page, so hide instead of freezing at its edge
+    const onOver = (e: MouseEvent) => {
+      if (e.target instanceof HTMLIFrameElement) setVisible(false);
+    };
 
     window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseover", onOver);
     document.documentElement.addEventListener("mouseleave", onLeave);
     return () => {
       window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseover", onOver);
       document.documentElement.removeEventListener("mouseleave", onLeave);
     };
   }, [mx, my]);
@@ -37,7 +43,7 @@ export default function CustomCursor() {
     <>
       {/* Trailing ring — white so it shows on both dark and light sections */}
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/40"
+        className="pointer-events-none fixed left-0 top-0 z-[10000] h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/40"
         style={{ x: ringX, y: ringY }}
         animate={{ opacity: visible ? 1 : 0 }}
         transition={{ opacity: { duration: 0.2 } }}

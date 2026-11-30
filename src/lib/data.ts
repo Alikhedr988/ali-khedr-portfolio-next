@@ -47,19 +47,38 @@ export const showreelId = "oUT55Mi2pZY";
 // Titles are the YouTube titles. Thumbnails live in public/images/videos/<id>.jpg
 export const videoSections = [
   {
-    category: "Documentary",
-    videos: [{ id: "S8tkry0C3x4", title: "Syrian eyes team 4th year of volunteering" }],
-  },
-  {
-    category: "Humanitarian",
+    category: "Direction + Cinematography + Edit",
     videos: [
+      { id: "det-aAnTtUY", title: "Overcoming Education Obstacles - Mosaik's Guidance Programme" },
+      { id: "KMVHPCgt4Uk", title: "Guidance Programme for Refugees - Muhammad's Story" },
+      { id: "0En6yXHBJek", title: "Mosaik Guidance Programme Impact" },
       { id: "J26wXZ5rNNQ", title: "About Mosaik Education" },
-      { id: "9TP7o073QPE", title: "RELIEF project - ICU" },
+      { id: "bq69kRuiUAY", title: "Presentación del Instituto Cervantes de Beirut" },
+      { id: "7WBljptPKJE", title: "Conciertos Día mundial de la Música 2023" },
+      { id: "qaeEo8ktTos", title: "Exposición \"Caminante\" en el Instituto Cervantes de Beirut" },
+      { id: "Dv1Vlksw8J4", title: "XI Festival de Cine Iberoamericano de Beirut - Instituto Cervantes - 2022" },
     ],
   },
   {
-    category: "Arts & Culture",
+    category: "Cinematography",
     videos: [
+      { id: "S1HTow6A8Ec", title: "As If Nothing Happened | Meet the cast" },
+      { id: "OtZ1N--oXIY", title: "Women and Land Campaign in Lebanon | Testimonials Video" },
+      { id: "xqPrflPH2K0", title: "Teaser \"Mujeres Mediterráneas. El Líbano\"" },
+    ],
+  },
+  {
+    category: "DW Deutsche Welle",
+    videos: [
+      { id: "h7_T5NWjfdw", title: "Lebanon's military offers flights to tourists to raise cash | DW News" },
+      { id: "KjGA3SG_qpY", title: "Lebanon's hospitals are at a breaking point as they face the pandemic and fuel shortages | DW News" },
+    ],
+  },
+  {
+    category: "More work",
+    videos: [
+      { id: "S8tkry0C3x4", title: "Syrian eyes team 4th year of volunteering" },
+      { id: "9TP7o073QPE", title: "RELIEF project - ICU" },
       { id: "BySavSOpWak", title: "Khansa Live Beirut" },
       { id: "_KNvVrFN_JI", title: "okno" },
       { id: "StSqx3hl7TU", title: "Sequence 05" },
