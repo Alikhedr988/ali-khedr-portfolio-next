@@ -27,7 +27,7 @@ function FilmCard({ film, index }: { film: Film; index: number }) {
               src={poster}
               alt={`${film.title} — poster`}
               fill
-              className="object-contain transition-transform duration-700 group-hover:scale-[1.025]"
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.025]"
               priority={index < 2}
               sizes="(max-width: 768px) 100vw, 50vw"
             />

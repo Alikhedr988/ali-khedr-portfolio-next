@@ -132,7 +132,29 @@ export default function FilmPageClient({ film }: { film: Film }) {
 
       {/* ── Description ──────────────────────────────────────────────── */}
       <section className="bg-ink px-6 pt-16 md:px-12 md:pt-20">
-        <div className="mx-auto max-w-7xl">
+        <div
+          className={`mx-auto max-w-7xl ${
+            film.poster ? "grid grid-cols-1 items-start gap-12 md:grid-cols-[auto_1fr] md:gap-16" : ""
+          }`}
+        >
+          {/* Poster — same 2:3 frame on every film, never taller than 75% of the screen */}
+          {film.poster && (
+            <motion.div
+              className="relative mx-auto aspect-[2/3] w-[min(100%,50vh)] overflow-hidden border border-cream/10 bg-ink-2 md:mx-0 md:w-[min(36vw,50vh)]"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as const }}
+            >
+              <Image
+                src={film.poster}
+                alt={`${film.title} — poster`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 36vw"
+              />
+            </motion.div>
+          )}
           <motion.p
             className="max-w-2xl font-display font-light leading-relaxed text-cream-2 md:text-lg"
             initial={{ opacity: 0, y: 24 }}
