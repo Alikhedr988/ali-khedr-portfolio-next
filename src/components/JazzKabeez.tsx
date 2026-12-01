@@ -4,7 +4,6 @@ import { useCallback, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { jazzKabeez } from "@/lib/data";
-import { withBasePath } from "@/lib/basePath";
 import { PlayIcon } from "@/components/ui/PlayIcon";
 import { VideoLightbox } from "@/components/VideoLightbox";
 
@@ -14,6 +13,14 @@ const reveal = {
   viewport: { once: true, margin: "-40px" },
   transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
 };
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "2023-03-18" → "18 Mar 2023", the same on the server and in every browser
+function formatDate(iso: string) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${day} ${MONTHS[month - 1]} ${year}`;
+}
 
 export default function JazzKabeez() {
   const [active, setActive] = useState<{ id: string; title: string } | null>(null);
@@ -97,22 +104,22 @@ export default function JazzKabeez() {
           <h3 className="mb-6 font-display text-xl font-light italic text-cream md:text-2xl">
             Performances
           </h3>
-          <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {jazzKabeez.videos.map((video) => (
               <button
                 key={video.id}
                 type="button"
                 onClick={() => setActive(video)}
-                className="group block text-left"
+                className="group block h-full text-left transition-transform duration-500 hover:scale-[1.03]"
                 aria-label={`Play ${video.title}`}
               >
-                <div className="relative aspect-video overflow-hidden border border-cream/5 bg-ink-2 transition-colors duration-500 group-hover:border-ochre/25">
+                <div className="relative aspect-video overflow-hidden border border-cream/10 bg-ink transition-colors duration-500 group-hover:border-ochre/40">
                   <Image
-                    src={withBasePath(`/images/videos/${video.id}.jpg`)}
+                    src={video.thumbnail}
                     alt=""
                     fill
-                    className="object-cover opacity-70 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
-                    sizes="(max-width: 640px) 100vw, 25vw"
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   <PlayIcon />
                 </div>
@@ -121,6 +128,9 @@ export default function JazzKabeez() {
                   className="mt-3 text-left font-display font-light leading-snug text-cream-2 transition-colors duration-300 group-hover:text-ochre"
                 >
                   {video.title}
+                </p>
+                <p className="mt-1 font-mono text-[10px] tracking-widest text-muted">
+                  {formatDate(video.uploadDate).toUpperCase()}
                 </p>
               </button>
             ))}
