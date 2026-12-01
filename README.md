@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Deploying
+
+Push to `main` and the site deploys automatically to GitHub Pages. It takes about 3 to 5 minutes; check the status in the repository's **Actions** tab (first "Deploy to GitHub Pages", then "pages build and deployment").
+
+Live site: https://alikhedr988.github.io/ali-khedr-portfolio-next/
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
