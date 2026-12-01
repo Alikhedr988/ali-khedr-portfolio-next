@@ -22,7 +22,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Deploying
 
-Push to `main` and the site deploys automatically to GitHub Pages. It takes about 3 to 5 minutes; check the status in the repository's **Actions** tab (first "Deploy to GitHub Pages", then "pages build and deployment").
+Push to `main` and the site deploys automatically to GitHub Pages. It takes about 2 minutes (sometimes a few more); check the status in the repository's **Actions** tab (first "Deploy to GitHub Pages", then "pages build and deployment").
 
 Live site: https://alikhedr988.github.io/ali-khedr-portfolio-next/
 
