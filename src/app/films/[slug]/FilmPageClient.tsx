@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { films as allFilms, type Film } from "@/lib/films";
 import { PlayIcon } from "@/components/ui/PlayIcon";
 import { VideoLightbox } from "@/components/VideoLightbox";
+import { localVideo } from "@/lib/videos";
 
 function gallerySpan(i: number) {
   const pattern = [2, 1, 1, 2, 1, 1];
@@ -16,6 +17,7 @@ function gallerySpan(i: number) {
 export default function FilmPageClient({ film }: { film: Film }) {
   const thumb = `https://img.youtube.com/vi/${film.trailerId}/maxresdefault.jpg`;
   const watchUrl = `https://www.youtube.com/watch?v=${film.trailerId}`;
+  const local = film.trailerId ? localVideo(film.trailerId) : null;
   const [playing, setPlaying] = useState(false);
   const closePlayer = useCallback(() => setPlaying(false), []);
 
@@ -260,10 +262,10 @@ export default function FilmPageClient({ film }: { film: Film }) {
               viewport={{ once: true }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] as const }}
             >
-              {film.trailerFile ? (
+              {local ? (
                 <video
-                  src={film.trailerFile}
-                  poster={film.poster ?? undefined}
+                  src={local.src}
+                  poster={local.poster}
                   controls
                   playsInline
                   preload="none"
@@ -292,7 +294,7 @@ export default function FilmPageClient({ film }: { film: Film }) {
         </section>
       )}
 
-      {film.trailerId && !film.trailerFile && (
+      {film.trailerId && !local && (
         <VideoLightbox videoId={film.trailerId} title={film.title} open={playing} onClose={closePlayer} />
       )}
 

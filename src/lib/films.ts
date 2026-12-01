@@ -7,8 +7,6 @@ export type Film = {
   roles: string[];
   /** YouTube ID. Left out while a film has no trailer. */
   trailerId?: string;
-  /** Self-hosted trailer. Played on the film page instead of the YouTube one. */
-  trailerFile?: string;
   poster: string | null;
   /** Intrinsic poster dimensions — used by next/image for correct aspect ratio */
   posterWidth: number;
@@ -70,7 +68,6 @@ export const films: Film[] = [
     year: "2025",
     roles: ["Cinematographer", "Director", "Co-Editor"],
     trailerId: "9L2yNoCdkwM",
-    trailerFile: withBasePath("/films/seeds-of-dignity/trailer.mp4"),
     poster: withBasePath("/films/seeds-of-dignity/poster.jpg"),
     posterWidth: 1600,
     posterHeight: 2123,
@@ -110,7 +107,6 @@ export const films: Film[] = [
     year: "2025",
     roles: ["Director", "Cinematographer", "Editor"],
     trailerId: "27VRadrXaJ4",
-    trailerFile: withBasePath("/films/yamma/trailer.mp4"),
     poster: withBasePath("/films/yamma/poster.jpg"),
     posterWidth: 1600,
     posterHeight: 2371,
