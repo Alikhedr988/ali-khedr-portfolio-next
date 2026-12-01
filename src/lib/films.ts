@@ -36,9 +36,10 @@ export const films: Film[] = [
     year: "2021",
     roles: ["Cinematographer"],
     trailerId: "ysGi3lxNgYs",
-    poster: null,
-    posterWidth: 1280,
-    posterHeight: 720,
+    // Placeholder made from the YouTube thumbnail
+    poster: withBasePath("/films/wizadonikad/poster.jpg"),
+    posterWidth: 960,
+    posterHeight: 1440,
     stills: [],
     description: "Part of the Outriders team on #VisaToNowhere, a cross-border documentary collaboration following Syrian and Iraqi refugees travelling to Europe via Belarus, reported across seven countries. The Lebanon chapter was reported by Lola García-Ajofrín, Ali AlSheikh and Ahmad Alqusair. The project won the German-Polish Journalist Award (Multimedia, 2022). Experience it as both a film and an interactive multimedia story.",
     awards: ["German-Polish Journalist Award"],
