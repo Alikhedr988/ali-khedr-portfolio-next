@@ -105,6 +105,7 @@ export const films: Film[] = [
   {
     slug: "yamma",
     title: "Yamma",
+    status: "In production",
     year: "2025",
     roles: ["Director", "Cinematographer", "Editor"],
     trailerId: "27VRadrXaJ4",

@@ -74,6 +74,11 @@ export default function FilmPageClient({ film }: { film: Film }) {
               transition={{ delay: 1.2, duration: 0.9, ease: [0.16, 1, 0.3, 1] as const }}
               className="absolute bottom-16 left-6 right-6 md:left-12 md:right-32"
             >
+              {film.status && (
+                <p className="mb-5 mr-3 inline-block border border-ochre bg-ink/70 px-4 py-3 font-mono text-[11px] tracking-[0.2em] text-ochre backdrop-blur-sm md:text-xs">
+                  {film.status.toUpperCase()}
+                </p>
+              )}
               {film.awards?.map((award) => (
                 <p
                   key={award}
