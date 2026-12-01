@@ -95,18 +95,13 @@ export const videoSections = [
 // ─── Jazz Kabeez ──────────────────────────────────────────────────────────────
 
 export const jazzKabeez = {
-  arabicName: "جاز كبيز",
+  arabicName: "جاز كبيس",
   intro:
-    "HIJAZZ HARB — a fusion of Jazz and Sufi music that projects the burdens of war in brilliant pieces of music and solos.",
+    "I co-founded Jazz Kabeez in Beirut as an art and culture platform for discovering jazz in the Middle East. We create content, organise events and celebrate the power and legacy of jazz.",
   story: [
-    "HIJAZZ HARB brought together a group of versatile musicians, all carrying a message for peace through their music. The tracks fuse the improvisational language of Jazz with the spiritual cadence of Sufi tradition — projecting the burdens of war into brilliant solos and ensemble passages.",
-    "The album was performed live and recorded in Beirut, Lebanon — a city that has held many of the contradictions the music speaks to.",
+    "Our work also includes recording the album release of Hijazz Harb, a separate artist whose music brings together jazz and Sufi traditions. We are now producing Three Quarters, a feature documentary on trumpeter Nassim Maalouf.",
   ],
-  details: [
-    { label: "Project", value: "HIJAZZ HARB" },
-    { label: "Genre", value: "Jazz × Sufi fusion" },
-    { label: "Recorded", value: "Beirut, Lebanon · 8 November 2015" },
-  ],
+  // Hijazz Harb is a separate artist; Jazz Kabeez recorded the release
   albumUrl:
     "https://www.youtube.com/watch?v=upt3_VQ91Qw&list=PLq92M5mNdSTf2pKpKRWOEZllJS1c3INS9",
   // The last poster is landscape and spans two grid columns
@@ -124,8 +119,8 @@ export const jazzKabeez = {
     { id: "-jeL43_KKi4", title: "I-WAH  - performing Lingus by Snarky puppy", uploadDate: "2026-10-17", thumbnail: withBasePath("/images/videos/-jeL43_KKi4.jpg") },
     { id: "NFKdOJJpZDI", title: "MJWZ teaser - Live performance in Beirut Hamra", uploadDate: "2023-09-18", thumbnail: withBasePath("/images/videos/NFKdOJJpZDI.jpg") },
     { id: "nw3i_e5r_CU", title: "Bedouin BURGER Beirut 2023", uploadDate: "2023-03-18", thumbnail: withBasePath("/images/videos/nw3i_e5r_CU.jpg") },
-    { id: "CmBu4LPcWkU", title: "Hijaz Harb - حجاز حرب", uploadDate: "2023-03-18", thumbnail: withBasePath("/images/videos/CmBu4LPcWkU.jpg") },
-    { id: "ygQxovfE-mc", title: "Hijaz Harb - Syria حجاز حرب - سوريا", uploadDate: "2023-03-16", thumbnail: withBasePath("/images/videos/ygQxovfE-mc.jpg") },
+    { id: "CmBu4LPcWkU", title: "Hijaz Harb - حجاز حرب", uploadDate: "2023-03-18", thumbnail: withBasePath("/images/videos/CmBu4LPcWkU.jpg"), caption: "Hijazz Harb — album release, recorded by Jazz Kabeez" },
+    { id: "ygQxovfE-mc", title: "Hijaz Harb - Syria حجاز حرب - سوريا", uploadDate: "2023-03-16", thumbnail: withBasePath("/images/videos/ygQxovfE-mc.jpg"), caption: "Hijazz Harb (Syria) — album release, recorded by Jazz Kabeez" },
     { id: "RZfCTWI2jc4", title: "Yes or No - performed by Le BAM jazz band - 2018", uploadDate: "2021-10-06", thumbnail: withBasePath("/images/videos/RZfCTWI2jc4.jpg") },
     { id: "p0HamVKY0eU", title: "Maria Hassan - Laha Tayf /  ماريا حسن -  لاح طيف", uploadDate: "2021-05-13", thumbnail: withBasePath("/images/videos/p0HamVKY0eU.jpg") },
     { id: "UNmargYNVJs", title: "Teaser - لاح طيف -Lah Tayfon", uploadDate: "2021-03-25", thumbnail: withBasePath("/images/videos/UNmargYNVJs.jpg") },

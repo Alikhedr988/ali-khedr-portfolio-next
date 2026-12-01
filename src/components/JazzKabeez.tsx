@@ -65,16 +65,6 @@ export default function JazzKabeez() {
                 {paragraph}
               </p>
             ))}
-            <dl className="grid gap-4 border-t border-cream/10 pt-8 sm:grid-cols-3">
-              {jazzKabeez.details.map(({ label, value }) => (
-                <div key={label}>
-                  <dt className="mb-1 font-mono text-[9px] tracking-widest text-muted">
-                    {label.toUpperCase()}
-                  </dt>
-                  <dd className="font-display font-light text-cream">{value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </motion.div>
 
@@ -129,6 +119,11 @@ export default function JazzKabeez() {
                 >
                   {video.title}
                 </p>
+                {"caption" in video && (
+                  <p className="mt-1 font-display text-sm font-light italic text-ochre">
+                    {video.caption}
+                  </p>
+                )}
                 <p className="mt-1 font-mono text-[10px] tracking-widest text-muted">
                   {formatDate(video.uploadDate).toUpperCase()}
                 </p>
@@ -141,7 +136,7 @@ export default function JazzKabeez() {
             rel="noopener noreferrer"
             className="mt-12 inline-block border border-ochre/40 px-6 py-4 font-mono text-[11px] tracking-[0.28em] text-cream transition-colors duration-300 hover:border-ochre hover:text-ochre"
           >
-            LISTEN TO THE HIJAZZ HARB ALBUM ↗
+            LISTEN TO HIJAZZ HARB (SEPARATE ARTIST) ↗
           </a>
         </motion.div>
       </div>
