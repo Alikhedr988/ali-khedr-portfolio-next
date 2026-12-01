@@ -255,27 +255,39 @@ export default function FilmPageClient({ film }: { film: Film }) {
               viewport={{ once: true }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] as const }}
             >
-              <button
-                type="button"
-                onClick={() => setPlaying(true)}
-                className="group relative block aspect-video w-full overflow-hidden border border-cream/5 bg-ink-2 transition-colors duration-500 hover:border-ochre/25"
-                aria-label={`Play ${film.title}`}
-              >
-                <Image
-                  src={thumb}
-                  alt=""
-                  fill
-                  unoptimized
-                  className="object-cover opacity-70 transition-all duration-700 group-hover:scale-[1.025] group-hover:opacity-100"
+              {film.trailerFile ? (
+                <video
+                  src={film.trailerFile}
+                  poster={film.poster ?? undefined}
+                  controls
+                  playsInline
+                  preload="none"
+                  aria-label={`${film.title} trailer`}
+                  className="aspect-video w-full border border-cream/5 bg-black"
                 />
-                <PlayIcon large />
-              </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPlaying(true)}
+                  className="group relative block aspect-video w-full overflow-hidden border border-cream/5 bg-ink-2 transition-colors duration-500 hover:border-ochre/25"
+                  aria-label={`Play ${film.title}`}
+                >
+                  <Image
+                    src={thumb}
+                    alt=""
+                    fill
+                    unoptimized
+                    className="object-cover opacity-70 transition-all duration-700 group-hover:scale-[1.025] group-hover:opacity-100"
+                  />
+                  <PlayIcon large />
+                </button>
+              )}
             </motion.div>
           </div>
         </section>
       )}
 
-      {film.trailerId && (
+      {film.trailerId && !film.trailerFile && (
         <VideoLightbox videoId={film.trailerId} title={film.title} open={playing} onClose={closePlayer} />
       )}
 
