@@ -23,8 +23,6 @@ export type Film = {
   production?: string;
   /** Paragraphs for the film page, used instead of the short description */
   longDescription?: string[];
-  /** Shown as a full-width card above the film grid */
-  featured?: boolean;
   awards?: string[];
   externalLinks?: { label: string; url: string }[];
   /** For collaborative projects: who did what */
@@ -32,28 +30,6 @@ export type Film = {
 };
 
 export const films: Film[] = [
-  {
-    slug: "three-quarters",
-    title: "Three Quarters",
-    arabicTitle: "ثلاثة أرباع",
-    subtitle: "The Nassim Maalouf Legacy",
-    status: "In production",
-    year: "2023",
-    roles: ["Director"],
-    production: "A Jazz Kabeez production, co-produced with WASL Productions",
-    poster: withBasePath("/films/three-quarters/poster.jpg"),
-    posterWidth: 655,
-    posterHeight: 899,
-    stills: Array.from({ length: 7 }, (_, i) => withBasePath(`/films/three-quarters/still-${i + 1}.jpg`)),
-    description: "A feature documentary on Nassim Maalouf — the Lebanese trumpet player and inventor of the Arabic quartertone trumpet. From the mountains of Mount Lebanon to European stages and back, the film traces a life spent inventing an instrument that could speak Arabic maqams in a Western voice.",
-    longDescription: [
-      "The film begins in Nassim Maalouf's home region of Mount Lebanon, where Tarab, Zajal and Islamic and Christian singing shaped his ear. His own voice, old photographs and animation recall a hard rural childhood in which music became a refuge.",
-      "War drives him from Lebanon to France. On stages and in classrooms he grows as a trumpeter and teacher, while exile sharpens his tie to the music he left behind.",
-      "Between Western scales and Arabic maqams, he sets out to build a trumpet that can play quartertones. The film follows the instrument's making and tests it with a technician in studios, theatres, churches and mountain landscapes.",
-      "Its final chapters turn to his influence: musicians who carry the sound forward, performances in the Arab world, and Maalouf's own reflections on a musical legacy.",
-    ],
-    featured: true,
-  },
   {
     slug: "wizadonikad",
     title: "Wizadonikad",
@@ -65,7 +41,6 @@ export const films: Film[] = [
     posterHeight: 720,
     stills: [],
     description: "Part of the Outriders team on #VisaToNowhere, a cross-border documentary collaboration following Syrian and Iraqi refugees travelling to Europe via Belarus, reported across seven countries. The Lebanon chapter was reported by Lola García-Ajofrín, Ali AlSheikh and Ahmad Alqusair. The project won the German-Polish Journalist Award (Multimedia, 2022). Experience it as both a film and an interactive multimedia story.",
-    featured: true,
     awards: ["German-Polish Journalist Award"],
     externalLinks: [
       { label: "Watch the film", url: "https://www.youtube.com/watch?v=ysGi3lxNgYs" },
@@ -89,19 +64,6 @@ export const films: Film[] = [
     ],
   },
   {
-    slug: "yamma",
-    title: "Yamma",
-    year: "2025",
-    roles: ["Director", "Cinematographer", "Editor"],
-    trailerId: "27VRadrXaJ4",
-    trailerFile: withBasePath("/films/yamma/trailer.mp4"),
-    poster: withBasePath("/films/yamma/poster.jpg"),
-    posterWidth: 1600,
-    posterHeight: 2371,
-    stills: Array.from({ length: 7 }, (_, i) => withBasePath(`/films/yamma/still-${i + 1}.jpg`)),
-    description: "Migrant mothers in Lebanon, told without abstraction. Lived inside the Kafala system, racialized labor, and legal precarity — and the children growing up in its margin.",
-  },
-  {
     slug: "seeds-of-dignity",
     title: "Seeds of Dignity",
     year: "2025",
@@ -113,6 +75,19 @@ export const films: Film[] = [
     posterHeight: 2123,
     stills: Array.from({ length: 10 }, (_, i) => withBasePath(`/films/seeds-of-dignity/still-${i + 1}.jpg`)),
     description: "Farmers and seed keepers hold what war and industrial agriculture try to erase. A film on food sovereignty, climate, and the politics of what we grow.",
+  },
+  {
+    slug: "alkhansa",
+    title: "Alkhansa",
+    year: "2022",
+    roles: ["Cinematographer"],
+    trailerId: "BySavSOpWak",
+    // Placeholder made from the YouTube thumbnail
+    poster: withBasePath("/films/alkhansa/poster.jpg"),
+    posterWidth: 960,
+    posterHeight: 1440,
+    stills: [],
+    description: "A live dance and music performance by the Beirut-based artist Khansa, filmed as a short piece. Body, voice, and movement as testimony — for queer presence, where language fails.",
   },
   {
     slug: "608-beirut-time",
@@ -128,17 +103,38 @@ export const films: Film[] = [
     description: "A BBC Persian short documentary by correspondent Nafiseh Kohnavard. A year after the Beirut port explosion, people whose lives it upended demand justice.",
   },
   {
-    slug: "alkhansa",
-    title: "Alkhansa",
-    year: "2022",
-    roles: ["Cinematographer"],
-    trailerId: "BySavSOpWak",
-    // Placeholder made from the YouTube thumbnail
-    poster: withBasePath("/films/alkhansa/poster.jpg"),
-    posterWidth: 960,
-    posterHeight: 1440,
-    stills: [],
-    description: "A live dance and music performance by the Beirut-based artist Khansa, filmed as a short piece. Body, voice, and movement as testimony — for queer presence, where language fails.",
+    slug: "yamma",
+    title: "Yamma",
+    year: "2025",
+    roles: ["Director", "Cinematographer", "Editor"],
+    trailerId: "27VRadrXaJ4",
+    trailerFile: withBasePath("/films/yamma/trailer.mp4"),
+    poster: withBasePath("/films/yamma/poster.jpg"),
+    posterWidth: 1600,
+    posterHeight: 2371,
+    stills: Array.from({ length: 7 }, (_, i) => withBasePath(`/films/yamma/still-${i + 1}.jpg`)),
+    description: "Migrant mothers in Lebanon, told without abstraction. Lived inside the Kafala system, racialized labor, and legal precarity — and the children growing up in its margin.",
+  },
+  {
+    slug: "three-quarters",
+    title: "Three Quarters",
+    arabicTitle: "ثلاثة أرباع",
+    subtitle: "The Nassim Maalouf Legacy",
+    status: "In production",
+    year: "2023",
+    roles: ["Director"],
+    production: "A Jazz Kabeez production, co-produced with WASL Productions",
+    poster: withBasePath("/films/three-quarters/poster.jpg"),
+    posterWidth: 655,
+    posterHeight: 899,
+    stills: Array.from({ length: 7 }, (_, i) => withBasePath(`/films/three-quarters/still-${i + 1}.jpg`)),
+    description: "A feature documentary on Nassim Maalouf — the Lebanese trumpet player and inventor of the Arabic quartertone trumpet. From the mountains of Mount Lebanon to European stages and back, the film traces a life spent inventing an instrument that could speak Arabic maqams in a Western voice.",
+    longDescription: [
+      "The film begins in Nassim Maalouf's home region of Mount Lebanon, where Tarab, Zajal and Islamic and Christian singing shaped his ear. His own voice, old photographs and animation recall a hard rural childhood in which music became a refuge.",
+      "War drives him from Lebanon to France. On stages and in classrooms he grows as a trumpeter and teacher, while exile sharpens his tie to the music he left behind.",
+      "Between Western scales and Arabic maqams, he sets out to build a trumpet that can play quartertones. The film follows the instrument's making and tests it with a technician in studios, theatres, churches and mountain landscapes.",
+      "Its final chapters turn to his influence: musicians who carry the sound forward, performances in the Arab world, and Maalouf's own reflections on a musical legacy.",
+    ],
   },
 ];
 
