@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { films, getFilmBySlug } from "@/lib/films";
 import FilmPageClient from "./FilmPageClient";
-import GrainOverlay from "@/components/GrainOverlay";
 
 export function generateStaticParams() {
   return films.map((f) => ({ slug: f.slug }));
@@ -27,7 +26,6 @@ export default function FilmPage({ params }: { params: { slug: string } }) {
 
   return (
     <>
-      <GrainOverlay />
       <FilmPageClient film={film} />
     </>
   );

@@ -1,5 +1,4 @@
 import PageReveal from "@/components/PageReveal";
-import GrainOverlay from "@/components/GrainOverlay";
 import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -19,7 +18,6 @@ export default function Home() {
   return (
     <>
       <PageReveal />
-      <GrainOverlay />
       <ScrollProgress />
       <Navbar />
       <main>

@@ -40,11 +40,9 @@ export default function Journalism() {
                   src={work.image}
                   alt={work.title}
                   fill
-                  className="object-cover opacity-50 transition-all duration-500 group-hover:scale-105 group-hover:opacity-80"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   sizes="144px"
                 />
-                {/* Colour overlay on hover */}
-                <div className="absolute inset-0 bg-ochre/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               </div>
 
               {/* Text */}

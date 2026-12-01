@@ -70,8 +70,6 @@ export default function About() {
                 className="object-cover object-center"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              {/* Subtle vignette to blend edges into the dark background */}
-              <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_60px_rgba(12,10,8,0.4)]" />
             </motion.div>
 
             {/* Pull quote with scroll parallax */}
