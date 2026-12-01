@@ -10,7 +10,7 @@ import { TiltCard } from "@/components/ui/TiltCard";
 // ── Film poster card ──────────────────────────────────────────────────────────
 
 function FilmCard({ film, index }: { film: Film; index: number }) {
-  const poster = film.poster ?? ytThumb(film.trailerId);
+  const poster = film.poster ?? ytThumb(film.trailerId ?? "");
 
   return (
     <motion.div
@@ -63,6 +63,10 @@ function FilmCard({ film, index }: { film: Film; index: number }) {
 // ── Featured card — full width, above the grid ────────────────────────────────
 
 function FeaturedFilmCard({ film }: { film: Film }) {
+  // A tall poster gets a narrower column and keeps its 2:3 frame
+  const tall = film.poster !== null && film.posterHeight > film.posterWidth;
+  const badges = [...(film.status ? [film.status] : []), ...(film.awards ?? []).map((a) => `★ ${a}`)];
+
   return (
     <motion.div
       className="mb-12"
@@ -73,11 +77,11 @@ function FeaturedFilmCard({ film }: { film: Film }) {
     >
       <Link href={`/films/${film.slug}`} className="block">
         <TiltCard tilt={5}>
-          <div className="grid grid-cols-1 md:grid-cols-[3fr_2fr]">
-            <div className="relative aspect-video overflow-hidden bg-ink">
+          <div className={`grid grid-cols-1 ${tall ? "md:grid-cols-[2fr_3fr]" : "md:grid-cols-[3fr_2fr]"}`}>
+            <div className={`relative overflow-hidden bg-ink ${tall ? "aspect-[2/3]" : "aspect-video"}`}>
               <Image
-                src={film.poster ?? ytThumb(film.trailerId)}
-                alt={`${film.title} — still from the film`}
+                src={film.poster ?? ytThumb(film.trailerId ?? "")}
+                alt={`${film.title} — ${tall ? "poster" : "still from the film"}`}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.025]"
                 priority
@@ -88,12 +92,12 @@ function FeaturedFilmCard({ film }: { film: Film }) {
 
             <div className="relative z-10 flex flex-col justify-center gap-4 px-5 py-8 md:px-10">
               <p className="font-mono text-[10px] tracking-[0.3em] text-muted">FEATURED PROJECT</p>
-              {film.awards?.map((award) => (
+              {badges.map((badge) => (
                 <p
-                  key={award}
+                  key={badge}
                   className="self-start border border-ochre/60 bg-ochre/10 px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-ochre"
                 >
-                  ★ {award.toUpperCase()}
+                  {badge.toUpperCase()}
                 </p>
               ))}
               <h3
@@ -102,6 +106,19 @@ function FeaturedFilmCard({ film }: { film: Film }) {
               >
                 {film.title}
               </h3>
+              {film.arabicTitle && (
+                <p lang="ar" dir="rtl" className="self-start text-2xl text-ochre md:text-3xl">
+                  {film.arabicTitle}
+                </p>
+              )}
+              {film.subtitle && (
+                <p className="font-display text-lg font-light text-cream-2">{film.subtitle}</p>
+              )}
+              {tall && (
+                <p className="max-w-xl font-display font-light leading-relaxed text-cream-2">
+                  {film.description}
+                </p>
+              )}
               <p className="font-mono text-[10px] tracking-widest text-cream/40">
                 {film.roles.join(" · ")} · {film.year}
               </p>

@@ -24,7 +24,7 @@ const layers: ParallaxLayer[] = [
     sublabel: films[1].roles.join(" · "),
   },
   {
-    src: ytThumb(films[2].trailerId),
+    src: ytThumb(films[2].trailerId ?? ""),
     alt: "6:08, Beirut Time — still",
     href: "/films/608-beirut-time",
     speed: 0.60,
@@ -32,7 +32,7 @@ const layers: ParallaxLayer[] = [
     sublabel: films[2].roles.join(" · "),
   },
   {
-    src: ytThumb(films[3].trailerId),
+    src: ytThumb(films[3].trailerId ?? ""),
     alt: "Arts & Culture — still",
     href: "/films/arts-and-culture",
     speed: 0.75,

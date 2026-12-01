@@ -5,13 +5,22 @@ export type Film = {
   title: string;
   year: string;
   roles: string[];
-  trailerId: string;
+  /** YouTube ID. Left out while a film has no trailer. */
+  trailerId?: string;
   poster: string | null;
   /** Intrinsic poster dimensions — used by next/image for correct aspect ratio */
   posterWidth: number;
   posterHeight: number;
   stills: string[];
   description: string;
+  arabicTitle?: string;
+  subtitle?: string;
+  /** e.g. "In production" — shown as a badge */
+  status?: string;
+  /** Production credit line */
+  production?: string;
+  /** Paragraphs for the film page, used instead of the short description */
+  longDescription?: string[];
   /** Shown as a full-width card above the film grid */
   featured?: boolean;
   awards?: string[];
@@ -21,6 +30,28 @@ export type Film = {
 };
 
 export const films: Film[] = [
+  {
+    slug: "three-quarters",
+    title: "Three Quarters",
+    arabicTitle: "ثلاثة أرباع",
+    subtitle: "The Nassim Maalouf Legacy",
+    status: "In production",
+    year: "2023",
+    roles: ["Director"],
+    production: "A Jazz Kabeez production, co-produced with WASL Productions",
+    poster: withBasePath("/films/three-quarters/poster.jpg"),
+    posterWidth: 655,
+    posterHeight: 899,
+    stills: Array.from({ length: 7 }, (_, i) => withBasePath(`/films/three-quarters/still-${i + 1}.jpg`)),
+    description: "A feature documentary on Nassim Maalouf — the Lebanese trumpet player and inventor of the Arabic quartertone trumpet. From the mountains of Mount Lebanon to European stages and back, the film traces a life spent inventing an instrument that could speak Arabic maqams in a Western voice.",
+    longDescription: [
+      "The film begins in Nassim Maalouf's home region of Mount Lebanon, where Tarab, Zajal and Islamic and Christian singing shaped his ear. His own voice, old photographs and animation recall a hard rural childhood in which music became a refuge.",
+      "War drives him from Lebanon to France. On stages and in classrooms he grows as a trumpeter and teacher, while exile sharpens his tie to the music he left behind.",
+      "Between Western scales and Arabic maqams, he sets out to build a trumpet that can play quartertones. The film follows the instrument's making and tests it with a technician in studios, theatres, churches and mountain landscapes.",
+      "Its final chapters turn to his influence: musicians who carry the sound forward, performances in the Arab world, and Maalouf's own reflections on a musical legacy.",
+    ],
+    featured: true,
+  },
   {
     slug: "wizadonikad",
     title: "Wizadonikad",
