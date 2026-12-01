@@ -1,0 +1,34 @@
+<!-- Full-screen iframe embed for Weebly — portfolio replacement -->
+<style>
+  /* Reset Weebly's container padding — targets common Weebly wrapper classes */
+  body { margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
+  #wrapper, .wrapper, .main-wrap, #main-wrap, .container,
+  .wsite-page-content, .paragraph, .wsite-section-wrap,
+  .wsite-header-section, .wsite-footer, header, footer {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  header, footer, .wsite-header-section, .wsite-footer {
+    display: none !important;
+  }
+  .portfolio-iframe {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    z-index: 2147483647;
+    background: #000;
+  }
+</style>
+
+<iframe
+  class="portfolio-iframe"
+  src="https://alikhedr988.github.io/ali-khedr-portfolio-next/"
+  allowfullscreen
+  allow="autoplay; fullscreen; picture-in-picture"
+  title="Ali AlSheikh Kheder — Portfolio"
+></iframe>
