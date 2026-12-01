@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { jazzKabeez } from "@/lib/data";
 import { PlayIcon } from "@/components/ui/PlayIcon";
 import { VideoLightbox } from "@/components/VideoLightbox";
+import { VideoTrigger, YouTubeLabel } from "@/components/ui/VideoTrigger";
 
 const reveal = {
   initial: { opacity: 0, y: 32 },
@@ -96,12 +97,12 @@ export default function JazzKabeez() {
           </h3>
           <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {jazzKabeez.videos.map((video) => (
-              <button
+              <VideoTrigger
                 key={video.id}
-                type="button"
-                onClick={() => setActive(video)}
+                id={video.id}
+                title={video.title}
+                onPlay={() => setActive(video)}
                 className="group block h-full text-left transition-transform duration-500 hover:scale-[1.03]"
-                aria-label={`Play ${video.title}`}
               >
                 <div className="relative aspect-video overflow-hidden border border-cream/10 bg-ink transition-colors duration-500 group-hover:border-ochre/40">
                   <Image
@@ -127,7 +128,8 @@ export default function JazzKabeez() {
                 <p className="mt-1 font-mono text-[10px] tracking-widest text-muted">
                   {formatDate(video.uploadDate).toUpperCase()}
                 </p>
-              </button>
+                <YouTubeLabel id={video.id} className="mt-1" />
+              </VideoTrigger>
             ))}
           </div>
           <a

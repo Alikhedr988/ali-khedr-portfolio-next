@@ -8,16 +8,17 @@ import { withBasePath } from "@/lib/basePath";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { PlayIcon } from "@/components/ui/PlayIcon";
 import { VideoLightbox } from "@/components/VideoLightbox";
+import { VideoTrigger, YouTubeLabel } from "@/components/ui/VideoTrigger";
 
 type Video = { id: string; title: string };
 
 function VideoCard({ video, onOpen }: { video: Video; onOpen: (video: Video) => void }) {
   return (
-    <button
-      type="button"
-      onClick={() => onOpen(video)}
+    <VideoTrigger
+      id={video.id}
+      title={video.title}
+      onPlay={() => onOpen(video)}
       className="block h-full w-full text-left"
-      aria-label={`Play ${video.title}`}
     >
       <TiltCard className="h-full">
         <div className="relative aspect-video overflow-hidden bg-ink">
@@ -31,14 +32,17 @@ function VideoCard({ video, onOpen }: { video: Video; onOpen: (video: Video) => 
           <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_40px_rgba(12,10,8,0.5)]" />
           <PlayIcon />
         </div>
-        <p
-          dir="auto"
-          className="relative z-10 px-5 py-5 text-left font-display text-lg font-light italic leading-snug text-cream transition-colors duration-300 group-hover:text-ochre"
-        >
-          {video.title}
-        </p>
+        <div className="relative z-10 px-5 py-5">
+          <p
+            dir="auto"
+            className="text-left font-display text-lg font-light italic leading-snug text-cream transition-colors duration-300 group-hover:text-ochre"
+          >
+            {video.title}
+          </p>
+          <YouTubeLabel id={video.id} className="mt-2" />
+        </div>
       </TiltCard>
-    </button>
+    </VideoTrigger>
   );
 }
 

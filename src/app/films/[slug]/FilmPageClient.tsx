@@ -1,13 +1,12 @@
 "use client";
 
-import { useCallback, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { films as allFilms, type Film } from "@/lib/films";
 import { PlayIcon } from "@/components/ui/PlayIcon";
-import { VideoLightbox } from "@/components/VideoLightbox";
-import { localVideo } from "@/lib/videos";
+import { YouTubeLabel } from "@/components/ui/VideoTrigger";
+import { localVideo, youtubeUrl } from "@/lib/videos";
 
 function gallerySpan(i: number) {
   const pattern = [2, 1, 1, 2, 1, 1];
@@ -16,10 +15,7 @@ function gallerySpan(i: number) {
 
 export default function FilmPageClient({ film }: { film: Film }) {
   const thumb = `https://img.youtube.com/vi/${film.trailerId}/maxresdefault.jpg`;
-  const watchUrl = `https://www.youtube.com/watch?v=${film.trailerId}`;
   const local = film.trailerId ? localVideo(film.trailerId) : null;
-  const [playing, setPlaying] = useState(false);
-  const closePlayer = useCallback(() => setPlaying(false), []);
 
   return (
     <>
@@ -107,23 +103,21 @@ export default function FilmPageClient({ film }: { film: Film }) {
               </div>
               {film.externalLinks && (
                 <div className="mt-8 flex flex-wrap gap-3">
-                  {film.externalLinks.map((link, i) => {
-                    const style = `border px-5 py-4 font-mono text-[11px] tracking-[0.22em] transition-colors duration-300 ${
-                      i === 0
-                        ? "border-ochre bg-ochre text-ink hover:bg-transparent hover:text-ochre"
-                        : "border-ochre/60 bg-ink/60 text-cream hover:border-ochre hover:text-ochre"
-                    }`;
-                    // The film itself plays on the page; other links leave the site
-                    return link.url === watchUrl ? (
-                      <button key={link.url} type="button" onClick={() => setPlaying(true)} className={style}>
-                        ▶ {link.label.toUpperCase()}
-                      </button>
-                    ) : (
-                      <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className={style}>
-                        {link.label.toUpperCase()} ↗
-                      </a>
-                    );
-                  })}
+                  {film.externalLinks.map((link, i) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener"
+                      className={`border px-5 py-4 font-mono text-[11px] tracking-[0.22em] transition-colors duration-300 ${
+                        i === 0
+                          ? "border-ochre bg-ochre text-ink hover:bg-transparent hover:text-ochre"
+                          : "border-ochre/60 bg-ink/60 text-cream hover:border-ochre hover:text-ochre"
+                      }`}
+                    >
+                      {link.label.toUpperCase()} ↗
+                    </a>
+                  ))}
                 </div>
               )}
             </motion.div>
@@ -273,29 +267,29 @@ export default function FilmPageClient({ film }: { film: Film }) {
                   className="aspect-video w-full border border-cream/5 bg-black"
                 />
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setPlaying(true)}
-                  className="group relative block aspect-video w-full overflow-hidden border border-cream/5 bg-ink-2 transition-colors duration-500 hover:border-ochre/25"
-                  aria-label={`Play ${film.title}`}
-                >
-                  <Image
-                    src={thumb}
-                    alt=""
-                    fill
-                    unoptimized
-                    className="object-cover opacity-70 transition-all duration-700 group-hover:scale-[1.025] group-hover:opacity-100"
-                  />
-                  <PlayIcon large />
-                </button>
+                <>
+                  <a
+                    href={youtubeUrl(film.trailerId)}
+                    target="_blank"
+                    rel="noopener"
+                    className="group relative block aspect-video w-full overflow-hidden border border-cream/5 bg-ink-2 transition-colors duration-500 hover:border-ochre/25"
+                    aria-label={`${film.title} — opens on YouTube`}
+                  >
+                    <Image
+                      src={thumb}
+                      alt=""
+                      fill
+                      unoptimized
+                      className="object-cover opacity-70 transition-all duration-700 group-hover:scale-[1.025] group-hover:opacity-100"
+                    />
+                    <PlayIcon large />
+                  </a>
+                  <YouTubeLabel id={film.trailerId} className="mt-4" />
+                </>
               )}
             </motion.div>
           </div>
         </section>
-      )}
-
-      {film.trailerId && !local && (
-        <VideoLightbox videoId={film.trailerId} title={film.title} open={playing} onClose={closePlayer} />
       )}
 
       {/* ── Stills gallery ────────────────────────────────────────────── */}
