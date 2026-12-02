@@ -8,7 +8,7 @@ export const bio = {
   fullName: "Ali AlSheikh Kheder",
   title: "Independent Syrian journalist, photographer, videographer & musician",
   location: "Beirut, Lebanon",
-  bio: "Independent Syrian journalist, photographer, videographer, and musician based in Beirut. Worked with numerous international organizations and media outlets. Co-founder of Syrian Eyes & Jazz Kabeez. 10+ years involved in humanitarian and social movements.",
+  bio: "Independent Syrian journalist, photographer, videographer, and musician based in Beirut. Worked with numerous international organizations and media outlets. Co-founder of Syrian Eyes & Jazz Kabeez. 15+ years involved in humanitarian and social movements.",
   email: "alishkhedr@gmail.com",
   phone: "+961 76 955 915",
 } as const;

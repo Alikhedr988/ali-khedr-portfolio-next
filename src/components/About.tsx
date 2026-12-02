@@ -5,12 +5,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { withBasePath } from "@/lib/basePath";
 
-const stats = [
-  { value: "10+", label: "Years" },
-  { value: "17",  label: "Films" },
-  { value: "6",   label: "Publications" },
-  { value: "2",   label: "Co-founded" },
-];
+const stat = { value: "15+", label: "Years of experience" };
 
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -107,23 +102,19 @@ export default function About() {
             </p>
 
             {/* Stats row */}
-            <div className="grid grid-cols-4 gap-4 border-t border-cream/10 pt-8">
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.35 + i * 0.1, duration: 0.6 }}
-                >
-                  <div className="font-display text-2xl text-ochre md:text-3xl">
-                    {stat.value}
-                  </div>
-                  <div className="mt-1 font-mono text-[9px] tracking-widest text-muted">
-                    {stat.label.toUpperCase()}
-                  </div>
-                </motion.div>
-              ))}
+            <div className="border-t border-cream/10 pt-8">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.35, duration: 0.6 }}
+                className="flex items-baseline gap-5"
+              >
+                <div className="font-display text-5xl text-ochre md:text-6xl">{stat.value}</div>
+                <div className="font-mono text-[11px] tracking-[0.25em] text-muted">
+                  {stat.label.toUpperCase()}
+                </div>
+              </motion.div>
             </div>
           </motion.div>
         </div>
