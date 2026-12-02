@@ -1,44 +1,34 @@
-import { localVideo, youtubeUrl } from "@/lib/videos";
+import { youtubeUrl } from "@/lib/videos";
 
-/** Opens a video: the lightbox if it is hosted here, otherwise YouTube in a new tab. */
+/** A card that opens the video on YouTube in a new tab. */
 export function VideoTrigger({
   id,
   title,
-  onPlay,
   className,
   children,
 }: {
   id: string;
   title: string;
-  onPlay: () => void;
   className: string;
   children: React.ReactNode;
 }) {
-  if (localVideo(id)) {
-    return (
-      <button type="button" onClick={onPlay} className={className} aria-label={`Play ${title}`}>
-        {children}
-      </button>
-    );
-  }
   return (
     <a
       href={youtubeUrl(id)}
       target="_blank"
-      rel="noopener"
+      rel="noopener noreferrer"
       className={className}
-      aria-label={`${title} — opens on YouTube`}
+      aria-label={`${title} — watch on YouTube`}
     >
       {children}
     </a>
   );
 }
 
-export function YouTubeLabel({ id, className = "" }: { id: string; className?: string }) {
-  if (localVideo(id)) return null;
+export function YouTubeLabel({ className = "" }: { className?: string }) {
   return (
     <span className={`block font-mono text-[10px] tracking-widest text-muted ${className}`}>
-      OPENS ON YOUTUBE ↗
+      WATCH ON YOUTUBE ↗
     </span>
   );
 }

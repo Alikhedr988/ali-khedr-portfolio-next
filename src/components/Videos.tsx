@@ -1,23 +1,20 @@
 "use client";
 
-import { useCallback, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { videoSections } from "@/lib/data";
 import { withBasePath } from "@/lib/basePath";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { PlayIcon } from "@/components/ui/PlayIcon";
-import { VideoLightbox } from "@/components/VideoLightbox";
 import { VideoTrigger, YouTubeLabel } from "@/components/ui/VideoTrigger";
 
 type Video = { id: string; title: string };
 
-function VideoCard({ video, onOpen }: { video: Video; onOpen: (video: Video) => void }) {
+function VideoCard({ video }: { video: Video }) {
   return (
     <VideoTrigger
       id={video.id}
       title={video.title}
-      onPlay={() => onOpen(video)}
       className="block h-full w-full text-left"
     >
       <TiltCard className="h-full">
@@ -39,7 +36,7 @@ function VideoCard({ video, onOpen }: { video: Video; onOpen: (video: Video) => 
           >
             {video.title}
           </p>
-          <YouTubeLabel id={video.id} className="mt-2" />
+          <YouTubeLabel className="mt-2" />
         </div>
       </TiltCard>
     </VideoTrigger>
@@ -47,9 +44,6 @@ function VideoCard({ video, onOpen }: { video: Video; onOpen: (video: Video) => 
 }
 
 export default function Videos() {
-  const [active, setActive] = useState<Video | null>(null);
-  const close = useCallback(() => setActive(null), []);
-
   return (
     <section id="videos" className="border-t border-cream/5 px-6 py-24 md:px-12 md:py-32">
       <div className="mx-auto max-w-7xl">
@@ -77,20 +71,13 @@ export default function Videos() {
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {section.videos.map((video) => (
-                  <VideoCard key={video.id} video={video} onOpen={setActive} />
+                  <VideoCard key={video.id} video={video} />
                 ))}
               </div>
             </motion.div>
           ))}
         </div>
       </div>
-
-      <VideoLightbox
-        videoId={active?.id ?? null}
-        title={active?.title}
-        open={active !== null}
-        onClose={close}
-      />
     </section>
   );
 }

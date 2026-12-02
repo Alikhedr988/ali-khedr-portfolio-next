@@ -1,11 +1,9 @@
 "use client";
 
-import { useCallback, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { jazzKabeez } from "@/lib/data";
 import { PlayIcon } from "@/components/ui/PlayIcon";
-import { VideoLightbox } from "@/components/VideoLightbox";
 import { VideoTrigger, YouTubeLabel } from "@/components/ui/VideoTrigger";
 
 const reveal = {
@@ -24,9 +22,6 @@ function formatDate(iso: string) {
 }
 
 export default function JazzKabeez() {
-  const [active, setActive] = useState<{ id: string; title: string } | null>(null);
-  const close = useCallback(() => setActive(null), []);
-
   return (
     <section
       id="jazz-kabeez"
@@ -101,7 +96,6 @@ export default function JazzKabeez() {
                 key={video.id}
                 id={video.id}
                 title={video.title}
-                onPlay={() => setActive(video)}
                 className="group block h-full text-left transition-transform duration-500 hover:scale-[1.03]"
               >
                 <div className="relative aspect-video overflow-hidden border border-cream/10 bg-ink transition-colors duration-500 group-hover:border-ochre/40">
@@ -128,7 +122,7 @@ export default function JazzKabeez() {
                 <p className="mt-1 font-mono text-[10px] tracking-widest text-muted">
                   {formatDate(video.uploadDate).toUpperCase()}
                 </p>
-                <YouTubeLabel id={video.id} className="mt-1" />
+                <YouTubeLabel className="mt-1" />
               </VideoTrigger>
             ))}
           </div>
@@ -142,13 +136,6 @@ export default function JazzKabeez() {
           </a>
         </motion.div>
       </div>
-
-      <VideoLightbox
-        videoId={active?.id ?? null}
-        title={active?.title}
-        open={active !== null}
-        onClose={close}
-      />
     </section>
   );
 }

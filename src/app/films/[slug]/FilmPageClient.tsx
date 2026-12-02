@@ -108,7 +108,7 @@ export default function FilmPageClient({ film }: { film: Film }) {
                       key={link.url}
                       href={link.url}
                       target="_blank"
-                      rel="noopener"
+                      rel="noopener noreferrer"
                       className={`border px-5 py-4 font-mono text-[11px] tracking-[0.22em] transition-colors duration-300 ${
                         i === 0
                           ? "border-ochre bg-ochre text-ink hover:bg-transparent hover:text-ochre"
@@ -271,9 +271,9 @@ export default function FilmPageClient({ film }: { film: Film }) {
                   <a
                     href={youtubeUrl(film.trailerId)}
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     className="group relative block aspect-video w-full overflow-hidden border border-cream/5 bg-ink-2 transition-colors duration-500 hover:border-ochre/25"
-                    aria-label={`${film.title} — opens on YouTube`}
+                    aria-label={`${film.title} — watch on YouTube`}
                   >
                     <Image
                       src={thumb}
@@ -284,7 +284,7 @@ export default function FilmPageClient({ film }: { film: Film }) {
                     />
                     <PlayIcon large />
                   </a>
-                  <YouTubeLabel id={film.trailerId} className="mt-4" />
+                  <YouTubeLabel className="mt-4" />
                 </>
               )}
             </motion.div>
