@@ -80,11 +80,10 @@ export const films: Film[] = [
     year: "2022",
     roles: ["Cinematographer"],
     trailerId: "BySavSOpWak",
-    // Placeholder made from the YouTube thumbnail
     poster: withBasePath("/films/alkhansa/poster.jpg"),
-    posterWidth: 960,
-    posterHeight: 1440,
-    stills: [],
+    posterWidth: 1587,
+    posterHeight: 2246,
+    stills: Array.from({ length: 12 }, (_, i) => withBasePath(`/films/alkhansa/still-${i + 1}.jpg`)),
     description: "A live dance and music performance by the Beirut-based artist Khansa, filmed as a short piece. Body, voice, and movement as testimony — for queer presence, where language fails.",
   },
   {

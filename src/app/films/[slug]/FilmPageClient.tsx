@@ -257,15 +257,25 @@ export default function FilmPageClient({ film }: { film: Film }) {
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] as const }}
             >
               {local ? (
-                <video
-                  src={local.src}
-                  poster={local.poster}
-                  controls
-                  playsInline
-                  preload="none"
-                  aria-label={`${film.title} trailer`}
-                  className="aspect-video w-full border border-cream/5 bg-black"
-                />
+                <>
+                  <video
+                    src={local.src}
+                    poster={local.poster}
+                    controls
+                    playsInline
+                    preload="none"
+                    aria-label={`${film.title} video`}
+                    className="aspect-video w-full border border-cream/5 bg-black"
+                  />
+                  <a
+                    href={youtubeUrl(film.trailerId)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-block font-mono text-[10px] tracking-widest text-muted transition-colors duration-300 hover:text-ochre"
+                  >
+                    ALSO ON YOUTUBE ↗
+                  </a>
+                </>
               ) : (
                 <>
                   <a
