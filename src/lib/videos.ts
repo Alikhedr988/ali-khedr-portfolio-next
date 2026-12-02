@@ -7,6 +7,7 @@ import { withBasePath } from "@/lib/basePath";
 const hosted: Record<string, string> = {
   "27VRadrXaJ4": "yamma",
   "9L2yNoCdkwM": "seeds-of-dignity",
+  "h0uLrWp4erQ": "thairat",
 };
 
 export function youtubeUrl(youtubeId: string) {
