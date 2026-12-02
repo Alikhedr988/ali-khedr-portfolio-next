@@ -114,6 +114,20 @@ export const films: Film[] = [
     description: "Migrant mothers in Lebanon, told without abstraction. Lived inside the Kafala system, racialized labor, and legal precarity — and the children growing up in its margin.",
   },
   {
+    slug: "thairat",
+    title: "Projekt Tha'irat",
+    subtitle: "A community kitchen in Lebanon",
+    // Year to be confirmed
+    year: "",
+    roles: ["Director", "Cinematographer", "Editor"],
+    trailerId: "h0uLrWp4erQ",
+    poster: withBasePath("/films/thairat/poster.jpg"),
+    posterWidth: 960,
+    posterHeight: 1440,
+    stills: [],
+    description: "A documentary about a community kitchen in Lebanon, published by Cuisine sans frontières.",
+  },
+  {
     slug: "three-quarters",
     title: "Three Quarters",
     arabicTitle: "ثلاثة أرباع",
