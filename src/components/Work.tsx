@@ -3,6 +3,8 @@
 import Image from "@/components/ui/Img";
 import { motion } from "framer-motion";
 import { projects } from "@/lib/data";
+import LoopVideo from "@/components/ui/LoopVideo";
+import { withBasePath } from "@/lib/basePath";
 
 type Project = (typeof projects)[number];
 
@@ -74,18 +76,39 @@ export default function Work() {
   return (
     <section
       id="work"
-      className="border-t border-cream/5 bg-ink-2 px-6 py-24 md:px-12 md:py-40"
+      className="relative border-t border-cream/5 bg-ink-2 px-6 py-24 md:px-12 md:py-40"
     >
-      <div className="mx-auto max-w-7xl">
+      {/* Rehearsal reel as a silent background that stays in view while the cards scroll over it */}
+      <div className="absolute inset-0" aria-hidden>
+        <div className="sticky top-0 h-screen w-full">
+          <LoopVideo src={withBasePath("/videos/work-loop.mp4")} poster={withBasePath("/videos/work-poster.webp")} start="near" />
+        </div>
+      </div>
+      {/* Dark overlay so the cards stay readable, fading into the neighbouring sections */}
+      <div className="absolute inset-0 bg-ink/80" aria-hidden />
+      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink to-transparent" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" aria-hidden />
+
+      <div className="relative mx-auto max-w-7xl">
         <motion.p
-          className="mb-16 font-mono text-[11px] tracking-[0.28em] text-muted"
+          className="mb-4 font-mono text-[11px] tracking-[0.28em] text-muted"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.4 }}
         >
-          [ 02 ] WORK
+          [ 01 ] WORK
         </motion.p>
+        <motion.h2
+          className="mb-16 font-display font-light italic leading-none text-cream md:mb-24"
+          style={{ fontSize: "clamp(3.5rem, 9vw, 8rem)" }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as const }}
+        >
+          The Work
+        </motion.h2>
 
         <div className="grid grid-cols-1 gap-x-6 gap-y-16 md:grid-cols-2">
           {projects.map((project, i) => (
