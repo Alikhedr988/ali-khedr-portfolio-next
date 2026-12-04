@@ -93,6 +93,12 @@ export function startPointerEngine(fx: HTMLElement): () => void {
     fx.style.setProperty("--rx", `${rx}`);
     fx.style.setProperty("--ry", `${ry}`);
 
+    // ── Card light: where the pointer is inside the hovered card ──
+    if (card && cardRect) {
+      card.style.setProperty("--lx", `${(px - cardRect.left).toFixed(1)}px`);
+      card.style.setProperty("--ly", `${(py - cardRect.top).toFixed(1)}px`);
+    }
+
     // ── Card tilt ──
     if (card && cardRect && card.dataset.tilt !== undefined) {
       const max = +(card.dataset.tilt || 13);

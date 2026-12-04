@@ -39,19 +39,62 @@ html[data-fx] *, html[data-fx] *::before, html[data-fx] *::after { cursor: none 
 html[data-fx] video[controls], html[data-fx] video:fullscreen { cursor: auto !important; }
 
 /* Custom cursor. Position comes from --mx/--my/--rx/--ry, written by src/lib/pointer.ts */
+/* #fx itself is a plain wrapper (no stacking context) so the glow can blend with the page */
 #fx {
+  --mx: -200;
+  --my: -200;
+  --rx: -200;
+  --ry: -200;
+}
+.fx-cursor {
   position: fixed;
   inset: 0;
   z-index: 10000;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s;
-  --mx: -200;
-  --my: -200;
-  --rx: -200;
-  --ry: -200;
 }
-#fx[data-visible="true"] { opacity: 1; }
+#fx[data-visible="true"] .fx-cursor,
+#fx[data-visible="true"] .fx-glow { opacity: 1; }
+
+/* Light-up: a soft warm glow (about 300px) that follows the pointer. Lightens only, never darkens. */
+.fx-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9998;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgb(255 196 120 / 0.14) 0%, rgb(255 180 100 / 0.06) 40%, transparent 70%);
+  transform: translate3d(calc(var(--mx) * 1px), calc(var(--my) * 1px), 0);
+  will-change: transform;
+}
+
+/* Cards light up under the pointer: a radial highlight plus a faint border glow. No filters. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fx-card { position: relative; transition: box-shadow 0.3s; }
+  .fx-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s;
+    mix-blend-mode: screen;
+    background: radial-gradient(240px circle at var(--lx, 50%) var(--ly, 50%), rgb(255 214 150 / 0.2), transparent 70%);
+  }
+  .fx-card:hover::after { opacity: 1; }
+  .fx-card:hover {
+    box-shadow: 0 0 0 1px rgb(var(--ochre) / 0.4), 0 0 24px rgb(var(--ochre) / 0.14);
+  }
+}
 .fx-dot, .fx-ring {
   position: absolute;
   left: 0;

@@ -6,11 +6,11 @@ import { projects } from "@/lib/data";
 
 type Project = (typeof projects)[number];
 
-// Nothing sits on top of the photo: no tint, gradient or glow, and the text is below it
+// Nothing darkens the photo. On hover a soft light follows the pointer (see .fx-card in globals.css); the text is below it
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const inner = (
     <>
-      <div className="relative aspect-[3/2] w-full overflow-hidden md:aspect-auto md:h-[70vh]">
+      <div data-fx className="fx-card relative aspect-[3/2] w-full overflow-hidden md:aspect-auto md:h-[70vh]">
         <Image
           src={project.image}
           alt={project.title}

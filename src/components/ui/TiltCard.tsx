@@ -13,7 +13,7 @@ export function TiltCard({
     <div
       data-fx
       data-tilt={tilt}
-      className={`group relative border border-cream/5 bg-ink-2 transition-colors duration-500 hover:border-ochre/25 ${className}`}
+      className={`fx-card group relative border border-cream/5 bg-ink-2 transition-colors duration-500 hover:border-ochre/25 ${className}`}
     >
       {/* Top edge accent line */}
       <div className="absolute inset-x-0 top-0 z-20 h-px w-0 bg-ochre transition-all duration-500 group-hover:w-full" />
