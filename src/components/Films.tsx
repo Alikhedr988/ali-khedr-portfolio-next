@@ -94,7 +94,7 @@ export default function Films() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          [ 01 ] FILMS
+          [ 02 ] FILMS
         </motion.p>
 
         {/* 2-column grid — no gap, no padding, posters flush edge-to-edge */}

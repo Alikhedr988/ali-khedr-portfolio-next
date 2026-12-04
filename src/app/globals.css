@@ -179,6 +179,10 @@ html[data-fx] video[controls], html[data-fx] video:fullscreen { cursor: auto !im
   100% { transform: translate(0, 0); }
 }
 
+/* The showreel player keeps the normal mouse pointer */
+html[data-fx] .reel-modal, html[data-fx] .reel-modal * { cursor: auto !important; }
+html[data-fx] .reel-modal button, html[data-fx] .reel-modal button * { cursor: pointer !important; }
+
 /* Haze: the warm corner glow (olive-gold fading to red) with grain blended into it */
 .haze {
   /* Full-strength colours: the hero puts a 60% black layer over this, as it did over the shader */

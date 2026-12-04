@@ -2,15 +2,24 @@
 
 import { motion } from "framer-motion";
 import { GradientBackground } from "@/components/ui/paper-design-shader-background";
+import LoopVideo from "@/components/ui/LoopVideo";
+import ShowreelButton from "@/components/ShowreelButton";
+import { withBasePath } from "@/lib/basePath";
 
 export default function Hero() {
   // The mouse parallax and tilt are driven by src/lib/pointer.ts through the data-depth / data-hero-tilt attributes
   return (
     <section data-hero className="relative min-h-screen overflow-hidden">
-      {/* ── Paper Design gradient — warm cinematic glow ── */}
-      <GradientBackground />
+      {/* ── Showreel loop as the background (8 s, silent, 0.45 MB; poster only on data saver, slow links, reduced motion) ── */}
+      <div className="absolute inset-0 -z-10 bg-black" aria-hidden>
+        <LoopVideo src={withBasePath("/videos/showreel-loop.mp4")} poster={withBasePath("/videos/showreel-poster.webp")} start="idle" />
+      </div>
+      {/* ── Warm grainy glow, screened over the film ── */}
+      <GradientBackground className="mix-blend-screen" />
       {/* ── Dark overlay so Ali's name stays readable ── */}
       <div className="absolute inset-0 -z-10 bg-black/60" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/60 via-black/10 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink to-transparent" />
 
       {/* ── Layer 0: atmospheric blobs (deepest / slowest) ── */}
       <div
@@ -87,6 +96,9 @@ export default function Hero() {
               >
                 GET IN TOUCH
               </a>
+            </div>
+            <div className="hero-in hero-d4 mt-6">
+              <ShowreelButton />
             </div>
           </div>
         </div>

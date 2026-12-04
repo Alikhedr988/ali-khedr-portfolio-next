@@ -3,7 +3,6 @@ import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Films from "@/components/Films";
-import Showreel from "@/components/Showreel";
 import Videos from "@/components/Videos";
 import JazzKabeez from "@/components/JazzKabeez";
 import About from "@/components/About";
@@ -23,12 +22,11 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        <Showreel />
+        <Work />
         <Films />
         <Videos />
         <JazzKabeez />
         <Skills />
-        <Work />
         <Instagram />
         <Journalism />
         <Contact />
