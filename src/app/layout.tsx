@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, JetBrains_Mono } from "next/font/google";
 import PointerFX from "@/components/PointerFX";
+import GrainOverlay from "@/components/GrainOverlay";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body
         className={`${fraunces.variable} ${jetbrainsMono.variable} antialiased`}
       >
+        <GrainOverlay />
         <PointerFX />
         {children}
       </body>
