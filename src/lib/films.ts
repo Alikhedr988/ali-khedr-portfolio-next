@@ -152,7 +152,3 @@ export const films: Film[] = [
 export function getFilmBySlug(slug: string): Film | undefined {
   return films.find((f) => f.slug === slug);
 }
-
-export function ytThumb(id: string) {
-  return `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
-}

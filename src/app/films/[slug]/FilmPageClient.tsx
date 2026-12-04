@@ -14,9 +14,8 @@ function gallerySpan(i: number) {
 }
 
 export default function FilmPageClient({ film }: { film: Film }) {
-  const thumb = `https://img.youtube.com/vi/${film.trailerId}/maxresdefault.jpg`;
-  // The banner is dimmed to 35%, so the smaller 640 px thumbnail is enough and saves bandwidth
-  const bannerThumb = `https://img.youtube.com/vi/${film.trailerId}/sddefault.jpg`;
+  // The film's own art (a landscape still when there is one, else the poster), served as local WebP
+  const art = film.stills[0] ?? film.poster ?? "";
   const local = film.trailerId ? localVideo(film.trailerId) : null;
 
   return (
@@ -54,15 +53,14 @@ export default function FilmPageClient({ film }: { film: Film }) {
       {/* ── Hero — banner when there is a trailer, otherwise the poster ── */}
       {film.trailerId ? (
           <section className="relative h-[75vh] min-h-[500px] w-full overflow-hidden bg-ink">
-            {/* YouTube thumbnail as static background */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={bannerThumb}
+            {/* The film's own still as a dimmed background */}
+            <Image
+              src={art}
               alt=""
-              aria-hidden
-              decoding="async"
-              fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover opacity-35"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover opacity-35"
             />
 
             {/* Overlays */}
@@ -290,10 +288,10 @@ export default function FilmPageClient({ film }: { film: Film }) {
                     aria-label={`${film.title} — watch on YouTube`}
                   >
                     <Image
-                      src={thumb}
+                      src={art}
                       alt=""
                       fill
-                      unoptimized
+                      sizes="(min-width: 1024px) 60vw, 100vw"
                       className="object-cover opacity-70 transition-all duration-700 group-hover:scale-[1.025] group-hover:opacity-100"
                     />
                     <PlayIcon large />

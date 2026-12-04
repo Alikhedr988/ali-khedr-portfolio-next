@@ -3,14 +3,14 @@
 import Image from "@/components/ui/Img";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { films, ytThumb, type Film } from "@/lib/films";
+import { films, type Film } from "@/lib/films";
 import { GradientBackground } from "@/components/ui/paper-design-shader-background";
 import { TiltCard } from "@/components/ui/TiltCard";
 
 // ── Film poster card ──────────────────────────────────────────────────────────
 
 function FilmCard({ film, index }: { film: Film; index: number }) {
-  const poster = film.poster ?? ytThumb(film.trailerId ?? "");
+  const poster = film.poster ?? "";
   const badges = [...(film.status ? [film.status] : []), ...(film.awards ?? []).map((a) => `★ ${a}`)];
 
   return (
