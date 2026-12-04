@@ -97,7 +97,7 @@ export default function Work() {
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
         >
-          [ 01 ] WORK
+          [ 02 ] WORK
         </motion.p>
         <motion.h2
           className="mb-16 font-display font-light italic leading-none text-cream md:mb-24"

@@ -22,11 +22,11 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        <Work />
         <Films />
         <Videos />
         <JazzKabeez />
         <Skills />
+        <Work />
         <Instagram />
         <Journalism />
         <Contact />
