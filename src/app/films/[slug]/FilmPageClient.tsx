@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/Img";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { films as allFilms, type Film } from "@/lib/films";
@@ -15,6 +15,8 @@ function gallerySpan(i: number) {
 
 export default function FilmPageClient({ film }: { film: Film }) {
   const thumb = `https://img.youtube.com/vi/${film.trailerId}/maxresdefault.jpg`;
+  // The banner is dimmed to 35%, so the smaller 640 px thumbnail is enough and saves bandwidth
+  const bannerThumb = `https://img.youtube.com/vi/${film.trailerId}/sddefault.jpg`;
   const local = film.trailerId ? localVideo(film.trailerId) : null;
 
   return (
@@ -24,7 +26,7 @@ export default function FilmPageClient({ film }: { film: Film }) {
         className="pointer-events-none fixed inset-0 z-[99999] bg-ink"
         initial={{ y: "0%" }}
         animate={{ y: "-100%" }}
-        transition={{ duration: 1.05, ease: [0.76, 0, 0.24, 1], delay: 0.15 }}
+        transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.1 }}
         aria-hidden
       />
 
@@ -32,7 +34,7 @@ export default function FilmPageClient({ film }: { film: Film }) {
       <motion.nav
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.1, duration: 0.6 }}
+        transition={{ delay: 0.3, duration: 0.5 }}
         className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5 md:px-12"
       >
         <Link
@@ -55,9 +57,11 @@ export default function FilmPageClient({ film }: { film: Film }) {
             {/* YouTube thumbnail as static background */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={thumb}
+              src={bannerThumb}
               alt=""
               aria-hidden
+              decoding="async"
+              fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover opacity-35"
             />
 
@@ -69,7 +73,7 @@ export default function FilmPageClient({ film }: { film: Film }) {
             <motion.div
               initial={{ opacity: 0, y: 32 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.2, duration: 0.9, ease: [0.16, 1, 0.3, 1] as const }}
+              transition={{ delay: 0.3, duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
               className="absolute bottom-16 left-6 right-6 md:left-12 md:right-32"
             >
               {film.status && (
@@ -126,7 +130,7 @@ export default function FilmPageClient({ film }: { film: Film }) {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 2, duration: 1 }}
+              transition={{ delay: 0.5, duration: 0.6 }}
               className={`absolute bottom-16 right-6 flex-col items-center gap-3 md:right-12 ${film.externalLinks ? "hidden md:flex" : "flex"}`}
               aria-hidden
             >
@@ -156,7 +160,7 @@ export default function FilmPageClient({ film }: { film: Film }) {
             <motion.div
               initial={{ opacity: 0, y: 32 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.2, duration: 0.9, ease: [0.16, 1, 0.3, 1] as const }}
+              transition={{ delay: 0.3, duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
             >
               {film.status && (
                 <p className="mb-6 inline-block border border-ochre bg-ochre/10 px-4 py-3 font-mono text-[11px] tracking-[0.2em] text-ochre md:text-xs">
@@ -365,7 +369,7 @@ export default function FilmPageClient({ film }: { film: Film }) {
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.6 }}
+                transition={{ delay: Math.min(i, 3) * 0.1, duration: 0.5 }}
               >
                 <p className="mb-1 font-mono text-[10px] tracking-widest text-muted">
                   {role.toUpperCase()}

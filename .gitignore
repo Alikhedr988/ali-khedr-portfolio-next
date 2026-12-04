@@ -16,6 +16,9 @@
 # production
 /build
 
+# generated WebP variants (scripts/optimize-images.mjs)
+/public/_opt/
+
 # misc
 .DS_Store
 *.pem

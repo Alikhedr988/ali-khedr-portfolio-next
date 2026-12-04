@@ -3,19 +3,6 @@
 import { motion } from "framer-motion";
 import { GradientBackground } from "@/components/ui/paper-design-shader-background";
 
-const container = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } },
-};
-const line = {
-  hidden: { opacity: 0, y: 36 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
-
 export default function Hero() {
   // The mouse parallax and tilt are driven by src/lib/pointer.ts through the data-depth / data-hero-tilt attributes
   return (
@@ -56,41 +43,32 @@ export default function Hero() {
       {/* ── Main content — 3-D tilted text block ── */}
       <div className="relative flex min-h-screen items-center px-6 pt-20 md:px-12">
         <div data-hero-tilt className="mx-auto w-full max-w-7xl">
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="visible"
-            className="max-w-5xl"
-          >
-            <motion.p
-              variants={line}
-              className="mb-10 font-mono text-[11px] tracking-[0.28em] text-muted"
+          <div className="max-w-5xl">
+            <p
+              className="hero-in hero-d1 mb-10 font-mono text-[11px] tracking-[0.28em] text-muted"
             >
               JOURNALIST · PHOTOGRAPHER · FILMMAKER · MUSICIAN
-            </motion.p>
+            </p>
 
             <div className="overflow-hidden">
-              <motion.h1
-                variants={line}
-                className="font-display font-light italic leading-[0.88] tracking-tight text-cream"
+              <h1
+                className="hero-in hero-d2 font-display font-light italic leading-[0.88] tracking-tight text-cream"
                 style={{ fontSize: "clamp(5rem, 14vw, 12rem)" }}
               >
                 Ali
-              </motion.h1>
+              </h1>
             </div>
             <div className="overflow-hidden">
-              <motion.h1
-                variants={line}
-                className="font-display font-semibold leading-[0.88] tracking-tight text-ochre"
+              <h1
+                className="hero-in hero-d3 font-display font-semibold leading-[0.88] tracking-tight text-ochre"
                 style={{ fontSize: "clamp(5rem, 14vw, 12rem)" }}
               >
                 AlSheikh
-              </motion.h1>
+              </h1>
             </div>
 
-            <motion.div
-              variants={line}
-              className="mt-10 flex items-center gap-8 md:mt-12"
+            <div
+              className="hero-in hero-d4 mt-10 flex items-center gap-8 md:mt-12"
             >
               <motion.a
                 href="#work"
@@ -109,8 +87,8 @@ export default function Hero() {
               >
                 GET IN TOUCH
               </a>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </div>
 

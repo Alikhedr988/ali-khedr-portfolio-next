@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/Img";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { withBasePath } from "@/lib/basePath";
 

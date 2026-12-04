@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/Img";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { films, ytThumb, type Film } from "@/lib/films";
@@ -19,7 +19,7 @@ function FilmCard({ film, index }: { film: Film; index: number }) {
       initial={{ opacity: 0, y: 48 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ delay: index * 0.11, duration: 0.9, ease: [0.16, 1, 0.3, 1] as const }}
+      transition={{ delay: Math.min(index, 2) * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
     >
       <Link href={`/films/${film.slug}`} className="block h-full">
         <TiltCard className="h-full">
@@ -30,7 +30,6 @@ function FilmCard({ film, index }: { film: Film; index: number }) {
               alt={`${film.title} — poster`}
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-[1.025]"
-              priority={index < 2}
               sizes="(max-width: 768px) 100vw, 50vw"
             />
             <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_40px_rgba(12,10,8,0.5)]" />

@@ -1,0 +1,916 @@
+{
+ "/images/jazz-kabeez/chick-corea.jpg": [
+  1100,
+  619,
+  [
+   480,
+   960,
+   1100
+  ]
+ ],
+ "/images/jazz-kabeez/ellis-marsalis.jpg": [
+  1080,
+  1080,
+  [
+   480,
+   960,
+   1080
+  ]
+ ],
+ "/images/jazz-kabeez/john-coltrane.jpg": [
+  1080,
+  1080,
+  [
+   480,
+   960,
+   1080
+  ]
+ ],
+ "/images/jazz-kabeez/miles-davis.jpg": [
+  1080,
+  1080,
+  [
+   480,
+   960,
+   1080
+  ]
+ ],
+ "/images/jazz-kabeez/nina-simone.jpg": [
+  1080,
+  1080,
+  [
+   480,
+   960,
+   1080
+  ]
+ ],
+ "/images/portrait-music.jpg": [
+  533,
+  800,
+  [
+   480,
+   533
+  ]
+ ],
+ "/images/portrait.jpg": [
+  3456,
+  5184,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/images/press/aljazeera.jpg": [
+  400,
+  267,
+  [
+   400
+  ]
+ ],
+ "/images/press/amnesty.jpg": [
+  959,
+  566,
+  [
+   480,
+   959
+  ]
+ ],
+ "/images/press/refugees-deeply.jpg": [
+  1100,
+  733,
+  [
+   480,
+   960,
+   1100
+  ]
+ ],
+ "/images/press/saferworld-1.png": [
+  400,
+  267,
+  [
+   400
+  ]
+ ],
+ "/images/press/saferworld-2.png": [
+  400,
+  267,
+  [
+   400
+  ]
+ ],
+ "/images/videos/-KKzzejVj5M.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/-jeL43_KKi4.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/0En6yXHBJek.jpg": [
+  640,
+  480,
+  [
+   480,
+   640
+  ]
+ ],
+ "/images/videos/4yh5cZsZMTw.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/7WBljptPKJE.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/9TP7o073QPE.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/BySavSOpWak.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/CmBu4LPcWkU.jpg": [
+  480,
+  360,
+  [
+   480
+  ]
+ ],
+ "/images/videos/Dv1Vlksw8J4.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/J26wXZ5rNNQ.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/KMVHPCgt4Uk.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/KjGA3SG_qpY.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/MBBvqeCfydY.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/MV3KTns7CXM.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/NFKdOJJpZDI.jpg": [
+  640,
+  480,
+  [
+   480,
+   640
+  ]
+ ],
+ "/images/videos/OtZ1N--oXIY.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/RZfCTWI2jc4.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/S1HTow6A8Ec.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/S8tkry0C3x4.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/StSqx3hl7TU.jpg": [
+  480,
+  360,
+  [
+   480
+  ]
+ ],
+ "/images/videos/UNmargYNVJs.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/_KNvVrFN_JI.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/bjLMMzRjxY0.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/bq69kRuiUAY.jpg": [
+  480,
+  360,
+  [
+   480
+  ]
+ ],
+ "/images/videos/det-aAnTtUY.jpg": [
+  480,
+  360,
+  [
+   480
+  ]
+ ],
+ "/images/videos/ff0QEAFYYqI.jpg": [
+  480,
+  360,
+  [
+   480
+  ]
+ ],
+ "/images/videos/h7_T5NWjfdw.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/kDHkMvAN2IM.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/kbSTswR6IkE.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/nw3i_e5r_CU.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/nw7kUW3lgdw.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/p0HamVKY0eU.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/pf9ZSVpOYiQ.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/qaeEo8ktTos.jpg": [
+  640,
+  480,
+  [
+   480,
+   640
+  ]
+ ],
+ "/images/videos/xqPrflPH2K0.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/videos/ygQxovfE-mc.jpg": [
+  1280,
+  720,
+  [
+   480,
+   960,
+   1280
+  ]
+ ],
+ "/images/work/beirut-uprising.jpg": [
+  1100,
+  733,
+  [
+   480,
+   960,
+   1100
+  ]
+ ],
+ "/images/work/indivisible.jpg": [
+  1100,
+  723,
+  [
+   480,
+   960,
+   1100
+  ]
+ ],
+ "/images/work/osf.jpg": [
+  766,
+  431,
+  [
+   480,
+   766
+  ]
+ ],
+ "/images/work/seenaryo.jpg": [
+  1100,
+  733,
+  [
+   480,
+   960,
+   1100
+  ]
+ ],
+ "/images/work/youth-theatre.jpg": [
+  1100,
+  733,
+  [
+   480,
+   960,
+   1100
+  ]
+ ],
+ "/films/608-beirut-time/poster.jpg": [
+  960,
+  1440,
+  [
+   480,
+   960
+  ]
+ ],
+ "/films/alkhansa/poster.jpg": [
+  1587,
+  2246,
+  [
+   480,
+   960,
+   1587
+  ]
+ ],
+ "/films/alkhansa/still-1.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/alkhansa/still-10.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/alkhansa/still-11.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/alkhansa/still-12.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/alkhansa/still-2.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/alkhansa/still-3.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/alkhansa/still-4.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/alkhansa/still-5.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/alkhansa/still-6.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/alkhansa/still-7.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/alkhansa/still-8.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/alkhansa/still-9.jpg": [
+  1920,
+  1080,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/seeds-of-dignity/poster.jpg": [
+  1600,
+  2123,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/seeds-of-dignity/still-1.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/seeds-of-dignity/still-10.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/seeds-of-dignity/still-2.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/seeds-of-dignity/still-3.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/seeds-of-dignity/still-4.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/seeds-of-dignity/still-5.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/seeds-of-dignity/still-6.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/seeds-of-dignity/still-7.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/seeds-of-dignity/still-8.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/seeds-of-dignity/still-9.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/thairat/poster.jpg": [
+  1060,
+  1500,
+  [
+   480,
+   960,
+   1060
+  ]
+ ],
+ "/films/three-quarters/poster.jpg": [
+  655,
+  899,
+  [
+   480,
+   655
+  ]
+ ],
+ "/films/three-quarters/still-1.jpg": [
+  2560,
+  1707,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/three-quarters/still-2.jpg": [
+  2560,
+  1707,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/three-quarters/still-3.jpg": [
+  2560,
+  1707,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/three-quarters/still-4.jpg": [
+  2560,
+  1707,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/three-quarters/still-5.jpg": [
+  1600,
+  1200,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/three-quarters/still-6.jpg": [
+  1600,
+  1200,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/three-quarters/still-7.jpg": [
+  2560,
+  1707,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/wizadonikad/poster.jpg": [
+  960,
+  1440,
+  [
+   480,
+   960
+  ]
+ ],
+ "/films/yamma/poster.jpg": [
+  1600,
+  2371,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/yamma/still-1.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/yamma/still-2.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/yamma/still-3.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/yamma/still-4.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/yamma/still-5.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/yamma/still-6.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/films/yamma/still-7.jpg": [
+  2000,
+  1125,
+  [
+   480,
+   960,
+   1600
+  ]
+ ],
+ "/instagram/01.jpg": [
+  540,
+  960,
+  [
+   480,
+   540
+  ]
+ ],
+ "/instagram/02.jpg": [
+  640,
+  1136,
+  [
+   480,
+   640
+  ]
+ ],
+ "/instagram/03.jpg": [
+  540,
+  960,
+  [
+   480,
+   540
+  ]
+ ],
+ "/instagram/04.jpg": [
+  640,
+  1136,
+  [
+   480,
+   640
+  ]
+ ],
+ "/instagram/05.jpg": [
+  1080,
+  1440,
+  [
+   480,
+   960,
+   1080
+  ]
+ ],
+ "/instagram/06.jpg": [
+  720,
+  405,
+  [
+   480,
+   720
+  ]
+ ],
+ "/instagram/07.jpg": [
+  640,
+  360,
+  [
+   480,
+   640
+  ]
+ ],
+ "/instagram/08.jpg": [
+  1080,
+  1080,
+  [
+   480,
+   960,
+   1080
+  ]
+ ],
+ "/instagram/09.jpg": [
+  1080,
+  1080,
+  [
+   480,
+   960,
+   1080
+  ]
+ ]
+}

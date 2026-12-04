@@ -29,7 +29,7 @@ export default function Skills() {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
+              transition={{ delay: Math.min(i, 3) * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
               className={`py-10 md:py-14 ${
                 i % 2 === 1 ? "sm:pl-12 sm:border-l sm:border-cream/5" : "sm:pr-12"
               }`}
@@ -47,7 +47,7 @@ export default function Skills() {
                     initial={{ opacity: 0, x: -8 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 + j * 0.06 + 0.2, duration: 0.5 }}
+                    transition={{ delay: Math.min(i * 0.1 + j * 0.06 + 0.2, 0.4), duration: 0.5 }}
                     className="flex items-center gap-3 font-display font-light text-cream-2"
                   >
                     <span className="h-1 w-1 shrink-0 rounded-full bg-muted" />

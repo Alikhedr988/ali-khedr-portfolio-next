@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/Img";
 import { motion } from "framer-motion";
 import { instagramHandle } from "@/lib/data";
 import { instagramPosts, instagramPostId, type InstagramPost } from "@/lib/instagram";

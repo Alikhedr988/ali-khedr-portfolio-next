@@ -5,7 +5,9 @@ import { motion } from "framer-motion";
 import { withBasePath } from "@/lib/basePath";
 
 const VIDEO_SRC = withBasePath("/videos/showreel.mp4");
-const POSTER_SRC = withBasePath("/videos/showreel-poster.jpg");
+// 8 s, silent, 720p, under 1 MB: the background. The full showreel is only requested on click.
+const LOOP_SRC = withBasePath("/videos/showreel-loop.mp4");
+const POSTER_SRC = withBasePath("/videos/showreel-poster.webp");
 
 // iPhone Safari has no video.requestFullscreen()
 type IOSVideo = HTMLVideoElement & {
@@ -20,6 +22,19 @@ export default function Showreel() {
   const [load, setLoad] = useState(false);
   // false: muted looping background. true: sound and controls.
   const [watching, setWatching] = useState(false);
+  // The viewer asked for the full showreel
+  const [full, setFull] = useState(false);
+  // Data saver, a slow connection or reduced motion: show the poster only, no autoplay
+  const [lite, setLite] = useState(false);
+
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    setLite(
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        !!conn?.saveData ||
+        ["slow-2g", "2g", "3g"].includes(conn?.effectiveType ?? ""),
+    );
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -47,20 +62,30 @@ export default function Showreel() {
       // The last entry is the current position
       if (!video || entries[entries.length - 1].isIntersecting) return;
       if (document.fullscreenElement || video.webkitDisplayingFullscreen) return;
+      // Back to the small silent loop (or the poster) instead of keeping the full film running
       video.muted = true;
-      video.play().catch(() => {});
+      if (lite) {
+        video.removeAttribute("src");
+        video.load();
+      } else {
+        video.src = LOOP_SRC;
+        video.play().catch(() => {});
+      }
+      setFull(false);
       setWatching(false);
     });
     observer.observe(section);
     return () => observer.disconnect();
-  }, [watching]);
+  }, [watching, lite]);
 
   const watch = () => {
     const video = videoRef.current as IOSVideo | null;
     if (!video) return;
     setLoad(true);
+    setFull(true);
     // Everything here must run inside the click, or the browser refuses sound and fullscreen
-    if (!video.getAttribute("src")) video.src = VIDEO_SRC;
+    if (video.getAttribute("src") !== VIDEO_SRC) video.src = VIDEO_SRC;
+    video.preload = "auto";
     video.muted = false;
     video.controls = true;
     video.play().catch(() => {});
@@ -75,10 +100,10 @@ export default function Showreel() {
       <div className={watching ? "absolute inset-x-0 bottom-0 top-16 bg-black" : "absolute inset-0"}>
         <video
           ref={videoRef}
-          src={load ? VIDEO_SRC : undefined}
-          poster={POSTER_SRC}
-          preload="none"
-          autoPlay
+          src={full ? VIDEO_SRC : load && !lite ? LOOP_SRC : undefined}
+          poster={load ? POSTER_SRC : undefined}
+          preload={load && !lite && !full ? "metadata" : "none"}
+          autoPlay={!lite}
           muted={!watching}
           loop
           playsInline

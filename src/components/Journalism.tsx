@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/Img";
 import { motion } from "framer-motion";
 import { journalismWorks } from "@/lib/data";
 
@@ -31,7 +31,7 @@ export default function Journalism() {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ delay: i * 0.08, duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
+              transition={{ delay: Math.min(i, 4) * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
               className="group flex items-start gap-6 py-8 md:gap-10 md:py-10"
             >
               {/* Thumbnail */}

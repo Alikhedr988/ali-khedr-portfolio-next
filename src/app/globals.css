@@ -118,6 +118,46 @@ html[data-fx] video[controls], html[data-fx] video:fullscreen { cursor: auto !im
   transform: translate3d(calc(var(--rx) * 1px), calc(var(--ry) * 1px), 0);
 }
 
+/* Entrance animations that run from CSS alone, so the first screen never waits for JavaScript */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-in { animation: hero-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-d1 { animation-delay: 0.05s; }
+.hero-d2 { animation-delay: 0.11s; }
+.hero-d3 { animation-delay: 0.17s; }
+.hero-d4 { animation-delay: 0.23s; }
+
+@keyframes reveal-out { to { transform: translateY(-100%); } }
+@keyframes reveal-label {
+  0% { opacity: 0; }
+  20%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.page-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(var(--ink));
+  pointer-events: none;
+  animation: reveal-out 0.6s cubic-bezier(0.76, 0, 0.24, 1) 0.2s both;
+}
+.page-reveal p {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  letter-spacing: 0.45em;
+  color: rgb(var(--muted));
+  animation: reveal-label 0.5s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in { animation: none; }
+  .page-reveal { display: none; }
+}
+
 @layer utilities {
   .text-balance { text-wrap: balance; }
 }
