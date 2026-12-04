@@ -127,6 +127,19 @@ export const films: Film[] = [
     description: "A documentary about a community kitchen in Lebanon, published by Cuisine sans frontières.",
   },
   {
+    slug: "palmyra-hotel",
+    title: "Palmyra Hotel",
+    // Year, roles, synopsis and credits to be supplied
+    year: "",
+    roles: ["Role to come"],
+    trailerId: "KBko6B3km6c",
+    poster: withBasePath("/films/palmyra-hotel/poster.jpg"),
+    posterWidth: 1587,
+    posterHeight: 2244,
+    stills: Array.from({ length: 20 }, (_, i) => withBasePath(`/films/palmyra-hotel/still-${i + 1}.jpg`)),
+    description: "SYNOPSIS TO COME",
+  },
+  {
     slug: "three-quarters",
     title: "Three Quarters",
     arabicTitle: "ثلاثة أرباع",
