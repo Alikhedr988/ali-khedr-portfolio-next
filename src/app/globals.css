@@ -33,11 +33,46 @@ body {
   color: rgb(var(--ink));
 }
 
-/* Hide OS cursor on pointer devices so the custom cursor shows */
-@media (hover: hover) and (pointer: fine) {
-  *, *::before, *::after { cursor: none !important; }
-  /* The custom cursor can't draw over a fullscreen video, so keep the OS one on players */
-  video[controls], video:fullscreen { cursor: auto !important; }
+/* The pointer engine sets html[data-fx] when it runs; only then is the OS cursor hidden */
+html[data-fx] *, html[data-fx] *::before, html[data-fx] *::after { cursor: none !important; }
+/* The custom cursor can't draw over a fullscreen video, so keep the OS one on players */
+html[data-fx] video[controls], html[data-fx] video:fullscreen { cursor: auto !important; }
+
+/* Custom cursor. Position comes from --mx/--my/--rx/--ry, written by src/lib/pointer.ts */
+#fx {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  --mx: -200;
+  --my: -200;
+  --rx: -200;
+  --ry: -200;
+}
+#fx[data-visible="true"] { opacity: 1; }
+.fx-dot, .fx-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.fx-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: rgb(var(--ochre));
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+  transform: translate3d(calc(var(--mx) * 1px), calc(var(--my) * 1px), 0);
+}
+.fx-ring {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transform: translate3d(calc(var(--rx) * 1px), calc(var(--ry) * 1px), 0);
 }
 
 @layer utilities {

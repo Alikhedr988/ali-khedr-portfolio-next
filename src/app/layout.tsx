@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, JetBrains_Mono } from "next/font/google";
-import CustomCursor from "@/components/CustomCursor";
+import PointerFX from "@/components/PointerFX";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -32,7 +32,7 @@ export default function RootLayout({
       <body
         className={`${fraunces.variable} ${jetbrainsMono.variable} antialiased`}
       >
-        <CustomCursor />
+        <PointerFX />
         {children}
       </body>
     </html>

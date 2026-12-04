@@ -1,85 +1,45 @@
 "use client";
 
-import { useRef, useEffect, useCallback } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { GradientBackground } from "@/components/ui/paper-design-shader-background";
 
 const container = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.4 } },
+  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } },
 };
 const line = {
   hidden: { opacity: 0, y: 36 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
   },
 };
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-
-  // Spring physics — different stiffness per layer to sell depth
-  const slowX = useSpring(mx, { stiffness: 30, damping: 18 });
-  const slowY = useSpring(my, { stiffness: 30, damping: 18 });
-  const midX  = useSpring(mx, { stiffness: 50, damping: 20 });
-  const midY  = useSpring(my, { stiffness: 50, damping: 20 });
-  const fastX = useSpring(mx, { stiffness: 80, damping: 22 });
-  const fastY = useSpring(my, { stiffness: 80, damping: 22 });
-
-  // Layer translations
-  const blobTx  = useTransform(slowX, [-1, 1], [-28, 28]);
-  const blobTy  = useTransform(slowY, [-1, 1], [-28, 28]);
-  const shapeTx = useTransform(midX,  [-1, 1], [-52, 52]);
-  const shapeTy = useTransform(midY,  [-1, 1], [-52, 52]);
-  const fgTx    = useTransform(fastX, [-1, 1],  [20, -20]);  // moves opposite
-  const fgTy    = useTransform(fastY, [-1, 1],  [20, -20]);
-
-  // 3-D tilt on the text block itself
-  const rotX = useTransform(midY, [-1, 1], [9, -9]);
-  const rotY = useTransform(midX, [-1, 1], [-13, 13]);
-
-  const onMouseMove = useCallback(
-    (e: MouseEvent) => {
-      const el = ref.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      mx.set(((e.clientX - r.left) / r.width - 0.5) * 2);
-      my.set(((e.clientY - r.top) / r.height - 0.5) * 2);
-    },
-    [mx, my]
-  );
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.addEventListener("mousemove", onMouseMove);
-    return () => el.removeEventListener("mousemove", onMouseMove);
-  }, [onMouseMove]);
-
+  // The mouse parallax and tilt are driven by src/lib/pointer.ts through the data-depth / data-hero-tilt attributes
   return (
-    <section ref={ref} className="relative min-h-screen overflow-hidden">
+    <section data-hero className="relative min-h-screen overflow-hidden">
       {/* ── Paper Design gradient — warm cinematic glow ── */}
       <GradientBackground />
       {/* ── Dark overlay so Ali's name stays readable ── */}
       <div className="absolute inset-0 -z-10 bg-black/60" />
 
       {/* ── Layer 0: atmospheric blobs (deepest / slowest) ── */}
-      <motion.div
-        style={{ x: blobTx, y: blobTy }}
+      <div
+        data-depth="28"
+        data-ease="0.12"
         className="pointer-events-none absolute inset-0"
         aria-hidden
       >
         <div className="absolute right-[-8%] top-[-20%] h-[720px] w-[720px] rounded-full bg-ochre opacity-[0.045] blur-[140px]" />
         <div className="absolute bottom-[0%] left-[-18%] h-[560px] w-[640px] rounded-full bg-teal opacity-[0.05] blur-[110px]" />
-      </motion.div>
+      </div>
 
       {/* ── Layer 1: geometric accents (mid depth) ── */}
-      <motion.div
-        style={{ x: shapeTx, y: shapeTy }}
+      <div
+        data-depth="52"
+        data-ease="0.15"
         className="pointer-events-none absolute inset-0"
         aria-hidden
       >
@@ -91,14 +51,11 @@ export default function Hero() {
         <div className="absolute top-[42%] left-[2%]  h-px w-20 bg-gradient-to-r from-transparent via-cream/10 to-transparent" />
         {/* Small square frame */}
         <div className="absolute right-[10%] bottom-[20%] h-14 w-14 border border-ochre/12" />
-      </motion.div>
+      </div>
 
       {/* ── Main content — 3-D tilted text block ── */}
       <div className="relative flex min-h-screen items-center px-6 pt-20 md:px-12">
-        <motion.div
-          style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 1400 }}
-          className="mx-auto w-full max-w-7xl"
-        >
+        <div data-hero-tilt className="mx-auto w-full max-w-7xl">
           <motion.div
             variants={container}
             initial="hidden"
@@ -154,12 +111,13 @@ export default function Hero() {
               </a>
             </motion.div>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
 
       {/* ── Layer 2: foreground dot grids (moves opposite = closest) ── */}
-      <motion.div
-        style={{ x: fgTx, y: fgTy }}
+      <div
+        data-depth="-20"
+        data-ease="0.18"
         className="pointer-events-none absolute inset-0"
         aria-hidden
       >
@@ -179,13 +137,13 @@ export default function Hero() {
             backgroundSize: "10px 10px",
           }}
         />
-      </motion.div>
+      </div>
 
       {/* Scroll cue */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2.6, duration: 1 }}
+        transition={{ delay: 1, duration: 0.6 }}
         className="absolute bottom-10 right-6 flex flex-col items-center gap-3 md:right-12"
         aria-hidden
       >

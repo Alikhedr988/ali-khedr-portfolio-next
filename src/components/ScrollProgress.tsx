@@ -5,8 +5,9 @@ import { motion, useScroll, useSpring } from "framer-motion";
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleY = useSpring(scrollYProgress, {
-    stiffness: 100,
+    stiffness: 300,
     damping: 30,
+    mass: 0.5,
     restDelta: 0.001,
   });
 
