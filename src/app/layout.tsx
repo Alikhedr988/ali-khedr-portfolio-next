@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Ali AlSheikh — Journalist · Photographer · Filmmaker · Musician",
   description:
-    "Independent Syrian storyteller based in Beirut. Documentary film, photojournalism, music.",
+    "Independent Syrian storyteller based in Syria. Documentary film, photojournalism, music.",
 };
 
 export default function RootLayout({

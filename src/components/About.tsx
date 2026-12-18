@@ -91,7 +91,7 @@ export default function About() {
           >
             <p className="mb-6 font-display font-light leading-[1.85] text-cream-2 md:text-lg">
               Ali AlSheikh is an independent Syrian journalist, photographer,
-              videographer, and musician based in Beirut. His work spans
+              videographer, and musician based in Syria. His work spans
               documentary film, photojournalism, and music — always in pursuit
               of honest, human stories.
             </p>

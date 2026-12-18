@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="border-t border-cream/5 px-6 py-8 md:px-12">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
         <span className="font-mono text-[10px] tracking-widest text-muted">
-          © 2026 ALI ALSHEIKH — BEIRUT
+          © 2026 ALI ALSHEIKH — SYRIA
         </span>
         <motion.button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
