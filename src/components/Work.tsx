@@ -3,9 +3,6 @@
 import Image from "@/components/ui/Img";
 import { motion } from "framer-motion";
 import { projects } from "@/lib/data";
-import { useState } from "react";
-import LoopVideo, { PlayToggle } from "@/components/ui/LoopVideo";
-import { withBasePath } from "@/lib/basePath";
 
 type Project = (typeof projects)[number];
 
@@ -74,30 +71,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export default function Work() {
-  const [paused, setPaused] = useState(false);
   return (
     <section
       id="work"
-      className="relative border-t border-cream/5 bg-ink-2 px-6 py-24 md:px-12 md:py-40"
+      className="border-t border-cream/5 bg-ink-2 px-6 py-24 md:px-12 md:py-40"
     >
-      {/* Rehearsal reel as a silent background that stays in view while the cards scroll over it */}
-      <div className="absolute inset-0" aria-hidden>
-        <div className="sticky top-0 h-screen w-full">
-          <LoopVideo src={withBasePath("/videos/work-loop.mp4")} poster={withBasePath("/videos/work-poster.webp")} start="near" paused={paused} />
-        </div>
-      </div>
-      {/* Dark overlay so the cards stay readable, fading into the neighbouring sections */}
-      <div className="absolute inset-0 bg-ink/80" aria-hidden />
-      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink to-transparent" aria-hidden />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" aria-hidden />
-
-      <div className="pointer-events-none absolute inset-0 z-10">
-        <div className="sticky top-0 flex h-screen items-end justify-end p-4">
-          <PlayToggle paused={paused} onToggle={() => setPaused(!paused)} className="pointer-events-auto" />
-        </div>
-      </div>
-
-      <div className="relative mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl">
         <motion.p
           className="mb-4 font-mono text-[11px] tracking-[0.28em] text-muted"
           initial={{ opacity: 0 }}
