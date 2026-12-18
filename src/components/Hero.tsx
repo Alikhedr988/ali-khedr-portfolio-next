@@ -2,17 +2,19 @@
 
 import { motion } from "framer-motion";
 import { GradientBackground } from "@/components/ui/paper-design-shader-background";
-import LoopVideo from "@/components/ui/LoopVideo";
+import { useState } from "react";
+import LoopVideo, { PlayToggle } from "@/components/ui/LoopVideo";
 import ShowreelButton from "@/components/ShowreelButton";
 import { withBasePath } from "@/lib/basePath";
 
 export default function Hero() {
+  const [paused, setPaused] = useState(false);
   // The mouse parallax and tilt are driven by src/lib/pointer.ts through the data-depth / data-hero-tilt attributes
   return (
     <section data-hero className="relative min-h-screen overflow-hidden">
-      {/* ── Showreel loop as the background (8 s, silent, 0.45 MB; poster only on data saver, slow links, reduced motion) ── */}
+      {/* ── Showreel loop as the background (8 s, silent, 0.45 MB; poster only on data saver) ── */}
       <div className="absolute inset-0 -z-10 bg-black" aria-hidden>
-        <LoopVideo src={withBasePath("/videos/showreel-loop.mp4")} poster={withBasePath("/videos/showreel-poster.webp")} start="idle" />
+        <LoopVideo src={withBasePath("/videos/showreel-loop.mp4")} poster={withBasePath("/videos/showreel-poster.webp")} start="idle" paused={paused} />
       </div>
       {/* ── Warm grainy glow, screened over the film ── */}
       <GradientBackground className="mix-blend-screen" />
@@ -128,6 +130,8 @@ export default function Hero() {
           }}
         />
       </div>
+
+      <PlayToggle paused={paused} onToggle={() => setPaused(!paused)} className="absolute bottom-4 left-6 z-10 md:left-12" />
 
       {/* Scroll cue */}
       <motion.div
